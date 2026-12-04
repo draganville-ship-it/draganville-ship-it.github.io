@@ -92,6 +92,8 @@ h1{font-size:25px;line-height:1.25;color:var(--ink);margin:6px 0 10px;font-weigh
 .sw{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:3px;padding:6px 11px 6px 7px;font-size:13px;color:var(--ink)}
 .sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
 .sw.on{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.colour-note{font-size:12px;color:var(--muted);margin-top:8px}
+.colour-note:empty{display:none}
 .sw .bo{font-size:10.5px;color:var(--amber);font-weight:700}
 
 .tiers{width:100%;border-collapse:collapse;font-size:13px}
@@ -330,9 +332,9 @@ footer a:hover{color:#fff;text-decoration:underline}
       <div class="brandline">Northfield Pro Series</div>
       <h1>NF-Pro Cap-Style Hard Hat, Type 1 Class E, 4-Point Ratchet Suspension</h1>
       <div class="ids">
-        <span>Item # <b id="itemNo">NSS-HH-1140-YL</b></span>
-        <span>Mfr. part # <b id="mfrNo">NFP-1140R-Y</b></span>
-        <span>UPC <b id="upc">628451 11402 5</b></span>
+        <span>Item # <b id="itemNo">NSS-HH-1140-OR</b></span>
+        <span>Mfr. part # <b id="mfrNo">NFP-1140R-O</b></span>
+        <span>UPC <b id="upc">628451 11403 2</b></span>
       </div>
       <div class="badges">
         <span class="badge">CSA Z94.1-15 Type 1 Class E</span>
@@ -343,8 +345,9 @@ footer a:hover{color:#fff;text-decoration:underline}
 
       <div class="box">
         <div class="opt">
-          <div class="opt-label">Colour: <b id="colourName">Yellow</b></div>
+          <div class="opt-label">Colour: <b id="colourName">Orange</b></div>
           <div class="swatches" id="swatches"></div>
+          <div class="colour-note" id="colourNote"></div>
         </div>
 
         <div class="opt">
@@ -379,8 +382,7 @@ footer a:hover{color:#fff;text-decoration:underline}
       </div>
 
       <div class="aside-links">
-        <a href="#" data-doc><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Spec sheet (PDF)</a>
-        <a href="#" data-doc><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>CSA certificate</a>
+        <a href="NSS-HH-1140-spec-sheet.pdf" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Spec sheet (PDF, <span id="pdfSize">2 pages</span>)</a>
         <a href="#" data-demo><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Compare hard hats</a>
       </div>
     </div>
@@ -412,7 +414,7 @@ footer a:hover{color:#fff;text-decoration:underline}
           <p style="margin:0">One- or two-colour pad printing on front or sides. Minimum 5 cases per colour, adds 7–10 business days. <a href="#" data-demo>Request a print proof</a>.</p>
         </div>
         <div class="inuse">
-          <img src="../assets/img/site-eyewear.jpg" alt="Worker on a job site wearing a white cap-style hard hat, safety glasses and hi-vis vest" loading="lazy">
+          <img src="../assets/img/site-eyewear.jpg" alt="Worker on a job site wearing safety glasses, knit gloves and a hi-vis vest" loading="lazy">
           <p>Shown with NSS-EY-3105 clear anti-fog glasses and NSS-GL-2210 dotted knit gloves.</p>
         </div>
       </div>
@@ -447,8 +449,8 @@ footer a:hover{color:#fff;text-decoration:underline}
 
     <div class="panel" id="p-dc">
       <ul class="docs">
-        <li><span class="ft">PDF</span><div><b style="color:var(--ink)">Product specification sheet</b><div class="meta">Rev. C · Mar 2026 · 412 KB</div></div><a href="#" data-doc>Download</a></li>
-        <li><span class="ft">PDF</span><div><b style="color:var(--ink)">CSA Z94.1-15 certificate of compliance</b><div class="meta">Cert. no. 70182044 · 188 KB</div></div><a href="#" data-doc>Download</a></li>
+        <li><span class="ft">PDF</span><div><b style="color:var(--ink)">Product specification sheet</b><div class="meta">Rev. C · Mar 2026 · 2 pages</div></div><a href="NSS-HH-1140-spec-sheet.pdf" target="_blank" rel="noopener">Download</a></li>
+        <li><span class="ft">PDF</span><div><b style="color:var(--ink)">CSA Z94.1-15 certificate of compliance</b><div class="meta">Available to account holders on request</div></div><a href="#" data-demo>Request</a></li>
         <li><span class="ft">PDF</span><div><b style="color:var(--ink)">User instructions &amp; care (EN/FR)</b><div class="meta">Bilingual · 1.1 MB</div></div><a href="#" data-doc>Download</a></li>
         <li><span class="ft">PDF</span><div><b style="color:var(--ink)">Logo printing template</b><div class="meta">Front &amp; side print areas · 640 KB</div></div><a href="#" data-doc>Download</a></li>
       </ul>
@@ -541,19 +543,17 @@ footer a:hover{color:#fff;text-decoration:underline}
 <script>
 const IMG='../assets/img/';
 const colours=[
-  {key:'YL',name:'Yellow',hex:'#f2c418',img:'hh-1140-yellow.jpg',upc:'628451 11402 5',stock:[1240,380,610]},
-  {key:'WH',name:'White', hex:'#f4f4f2',img:'hh-1140-range.jpg', upc:'628451 11401 8',stock:[2015,640,920]},
-  {key:'OR',name:'Orange',hex:'#ec6a1c',img:'hh-1140-orange.jpg',upc:'628451 11403 2',stock:[460,120,0]},
-  {key:'RD',name:'Red',   hex:'#c62a24',img:'hh-1140-range.jpg', upc:'628451 11404 9',stock:[85,0,40]},
-  {key:'BL',name:'Blue',  hex:'#2552a6',img:'hh-1140-range.jpg', upc:'628451 11405 6',stock:[0,0,0],eta:'Jan 12, 2027'}
+  {key:'OR',name:'Orange',hex:'#ec6a1c',upc:'628451 11403 2',stock:[1240,380,610]},
+  {key:'YL',name:'Yellow',hex:'#f2c418',upc:'628451 11402 5',stock:[960,410,0]},
+  {key:'WH',name:'White', hex:'#f4f4f2',upc:'628451 11401 8',stock:[2015,640,920]},
+  {key:'RD',name:'Red',   hex:'#c62a24',upc:'628451 11404 9',stock:[85,0,40]},
+  {key:'BL',name:'Blue',  hex:'#2552a6',upc:'628451 11405 6',stock:[0,0,0],eta:'Jan 12, 2027'}
 ];
 const dcs=['Mississauga, ON','Laval, QC','Calgary, AB'];
 const tiers=[{min:1,max:4,each:12.40},{min:5,max:24,each:10.95},{min:25,max:Infinity,each:null}];
 const gallery=[
-  {img:'hh-1140-yellow.jpg',cap:'Yellow · 3/4 view'},
-  {img:'hh-1140-orange.jpg',cap:'Orange · front view'},
-  {img:'hh-1140-range.jpg',cap:'Available colours'},
-  {img:'site-eyewear.jpg',cap:'On site (white)',photo:true}
+  {img:'hh-1140-orange.jpg',cap:'Front'},
+  {img:'hh-1140-orange-rear.jpg',cap:'Rear · ratchet suspension'}
 ];
 const accessories=[
   {sku:'NSS-HH-A12',name:'Elastic chin strap, 2-point, hook attachment',pack:'Pack of 10',price:18.90},
@@ -565,8 +565,8 @@ const accessories=[
 const related=[
   {sku:'NSS-GL-2210',name:'Dotted Knit Work Glove, PVC Dots, Size L',img:'gl-2210-dotted.jpg',price:'$14.40',unit:'dozen pairs'},
   {sku:'NSS-EY-3105',name:'Clear Anti-Fog Safety Glasses, Wraparound',img:'ey-3105-clear.jpg',contain:true,price:'$3.15',unit:'each · box of 12'},
-  {sku:'NSS-HH-1140-MX',name:'NF-Pro Hard Hat Crew Pack, 4 Colours',img:'hh-1140-range.jpg',price:'$252.00',unit:'case of 20',contain:true},
-  {sku:'NSS-HH-1140-OR',name:'NF-Pro Cap-Style Hard Hat, Orange',img:'hh-1140-orange.jpg',price:'$12.40',unit:'each · case of 20',contain:true}
+  {sku:'NSS-HH-1210-MX',name:'Vented Cap-Style Hard Hat, Assorted Colours',img:'hh-1210-assort.jpg',price:'$14.85',unit:'each · case of 20',contain:true},
+  {sku:'NSS-HH-1100-YL',name:'NF-Std Cap-Style Hard Hat, Pinlock, Yellow',img:'hh-1100-yellow.jpg',price:'$7.90',unit:'each · case of 24',contain:true}
 ];
 
 const $=s=>document.querySelector(s);
@@ -577,10 +577,11 @@ function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');
 window.toast=toast;
 
 // gallery
-function setStage(g){const im=$('#stageImg');im.src=IMG+g.img;im.alt='NF-Pro cap-style hard hat — '+g.cap;im.className=g.photo?'photo':'';$('#stageCap').textContent=g.cap;
-  document.querySelectorAll('#thumbs button').forEach(b=>b.classList.toggle('on',b.dataset.img===g.img&&b.dataset.cap===g.cap))}
+function setStage(g){const im=$('#stageImg');im.src=IMG+g.img;im.alt='NF-Pro cap-style hard hat, '+g.cap.toLowerCase();$('#stageCap').textContent=g.cap+(cur&&cur.key!=='OR'?' · shown in orange':'');
+  document.querySelectorAll('#thumbs button').forEach(b=>b.classList.toggle('on',b.dataset.img===g.img))}
+let stageCur=gallery[0];
 $('#thumbs').innerHTML=gallery.map(g=>`<button data-img="${g.img}" data-cap="${g.cap}" aria-label="${g.cap}"><img src="${IMG+g.img}" alt=""></button>`).join('');
-document.querySelectorAll('#thumbs button').forEach((b,i)=>b.onclick=()=>setStage(gallery[i]));
+document.querySelectorAll('#thumbs button').forEach((b,i)=>b.onclick=()=>{stageCur=gallery[i];setStage(stageCur)});
 
 // colours
 $('#swatches').innerHTML=colours.map(c=>{const tot=c.stock.reduce((a,b)=>a+b,0);return `<button class="sw" data-k="${c.key}"><i style="background:${c.hex}"></i>${c.name}${tot?'':' <span class="bo">Back-ordered</span>'}</button>`}).join('');
@@ -592,7 +593,8 @@ function selectColour(k){
   $('#itemNo').textContent='NSS-HH-1140-'+cur.key;
   $('#mfrNo').textContent='NFP-1140R-'+cur.key[0];
   $('#upc').textContent=cur.upc;
-  const gi=gallery.find(g=>g.img===cur.img);setStage(cur.img==='hh-1140-range.jpg'?{img:cur.img,cap:cur.name+' · shown in colour range'}:gi);
+  setStage(stageCur);
+  $('#colourNote').textContent=cur.key==='OR'?'':'Photos show orange. Shell, suspension and fittings are identical in every colour.';
   const tot=cur.stock.reduce((a,b)=>a+b,0);
   $('#stockRows').innerHTML=cur.stock.map((n,i)=>{const cls=n===0?'out':n<200?'low':'in';const txt=n===0?'Out of stock':n.toLocaleString('en-CA')+' units';return `<tr><td>${dcs[i]}</td><td class="${cls}"><span class="dot"></span>${txt}</td></tr>`}).join('');
   $('#shipNote').innerHTML=tot===0?`<span><b>Back-ordered.</b> Next shipment expected <b>${cur.eta}</b>. Add to your quote to reserve stock from the incoming container.</span>`:
@@ -628,14 +630,14 @@ $('#openQuote').onclick=openDrawer;$('#closeQuote').onclick=closeDrawer;$('#scri
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
 $('#addQuote').onclick=()=>{
   const t=tierFor(qty);
-  addLine({sku:'NSS-HH-1140-'+cur.key,name:'NF-Pro Cap-Style Hard Hat, '+cur.name,img:cur.img==='hh-1140-range.jpg'?'hh-1140-range.jpg':cur.img,qty,qtyLabel:'case',unitLabel:'case of 20',price:t.each?t.each*20:null});
+  addLine({sku:'NSS-HH-1140-'+cur.key,name:'NF-Pro Cap-Style Hard Hat, '+cur.name,img:'hh-1140-orange.jpg',qty,qtyLabel:'case',unitLabel:'case of 20',price:t.each?t.each*20:null});
   openDrawer();
 };
 $('#submitQuote').onclick=()=>{if(!quote.length){toast('Add at least one product to request a quote.');return}toast('The full quote request flow is shown in Demo 3.')};
 
 // accessories
 $('#accRows').innerHTML=accessories.map((a,i)=>`<tr><td class="sku">${a.sku}</td><td>${a.name}</td><td class="hide-sm">${a.pack}</td><td class="num">${money(a.price)}</td><td class="num"><button class="mini" data-acc="${i}">Add</button></td></tr>`).join('');
-document.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const a=accessories[+b.dataset.acc];addLine({sku:a.sku,name:a.name,img:'hh-1140-yellow.jpg',qty:1,qtyLabel:'unit',unitLabel:a.pack.toLowerCase(),price:a.price});b.textContent='Added ✓';b.classList.add('added');toast(a.sku+' added to your quote')});
+document.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const a=accessories[+b.dataset.acc];addLine({sku:a.sku,name:a.name,img:'hh-1140-orange-rear.jpg',qty:1,qtyLabel:'unit',unitLabel:a.pack.toLowerCase(),price:a.price});b.textContent='Added ✓';b.classList.add('added');toast(a.sku+' added to your quote')});
 
 // related
 $('#cards').innerHTML=related.map(r=>`<div class="card"><div class="im"><img class="${r.contain?'contain':''}" src="${IMG+r.img}" alt="${r.name}" loading="lazy"></div><div class="bd"><span class="sku">${r.sku}</span><a href="#" class="nm" data-demo>${r.name}</a><div class="pr"><b>${r.price}</b> <span class="pk">/ ${r.unit}</span></div></div></div>`).join('');
@@ -646,7 +648,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.que
 // placeholder links
 document.addEventListener('click',e=>{const a=e.target.closest('[data-demo],[data-doc]');if(!a)return;e.preventDefault();toast(a.hasAttribute('data-doc')?'Documents are included in the full demo.':'This page is part of the full demo.')});
 
-selectColour('YL');setQty(1);renderQuote();
+selectColour('OR');setQty(1);renderQuote();
 </script>
 </body>
 </html>

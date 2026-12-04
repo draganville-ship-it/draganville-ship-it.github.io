@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>2027 Product Catalog | Northfield Safety Supply</title>
+<meta name="theme-color" content="#14284b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2314284b'/%3E%3Cpath d='M9 24V8h3.2l7 10.4V8H23v16h-3.1l-7.1-10.5V24z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#2b3240;font:14px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#fff}
+.bar{position:sticky;top:0;z-index:10;background:#14284b;display:flex;align-items:center;gap:12px;height:56px;padding:0 14px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;min-width:0}
+.brand .m{width:28px;height:28px;background:#fff;border-radius:3px;display:grid;place-items:center;flex:none}
+.brand b{display:block;font-size:13.5px;letter-spacing:.06em;line-height:1.15}
+.brand small{display:block;font-size:11px;color:#9fb0cc;white-space:nowrap}
+.sp{flex:1}
+.pg{font-size:13px;color:#c9d3e3;white-space:nowrap;background:rgba(255,255,255,.08);border-radius:12px;padding:4px 10px}
+.b{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:3px;border:1px solid rgba(255,255,255,.35);color:#fff;background:none;font:inherit;font-weight:600;font-size:13px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.b.o{background:#d9580d;border-color:#d9580d}
+#pages{max-width:1200px;margin:0 auto;padding:14px 10px 60px;display:flex;flex-direction:column;gap:14px}
+.page{position:relative;width:100%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.35);border-radius:2px;overflow:hidden}
+.page canvas{display:block;width:100%;height:100%}
+.links{position:absolute;inset:0}
+.links a{position:absolute;display:block;border-radius:2px;-webkit-tap-highlight-color:rgba(217,88,13,.35)}
+.links a:hover{background:rgba(217,88,13,.12);outline:1px solid rgba(217,88,13,.5)}
+.links a.flash{animation:fl .6s}
+@keyframes fl{0%{background:rgba(217,88,13,.45)}100%{background:transparent}}
+.hint{max-width:1200px;margin:10px auto 0;padding:0 14px;font-size:12.5px;color:#aeb9cc;display:flex;gap:10px;align-items:center;justify-content:center;text-align:center}
+.load{padding:60px 20px;text-align:center;color:#c9d3e3}
+.err{background:#fff;color:#1c2230;border-radius:4px;padding:20px;max-width:520px;margin:40px auto;text-align:center}
+.err a{color:#1d3863;font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1c2230;color:#fff;padding:9px 14px;border-radius:3px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+@media (max-width:640px){.brand small,.b .t{display:none}.bar{gap:8px;padding:0 10px}#pages{padding:10px 6px 50px;gap:10px}}
+</style>
+</head>
+<body>
+<header class="bar">
+ <a class="brand" href="../index.html" title="Back to northfieldsafety.ca"><span class="m"><svg width="16" height="16" viewBox="0 0 32 32"><path d="M7 26V6h4l10 14.6V6h4v20h-3.9L11 11.3V26z" fill="#14284b"/></svg></span><span><b>NORTHFIELD</b><small>2027 Product Catalog</small></span></a>
+ <span class="sp"></span>
+ <span class="pg" id="pg">– / –</span>
+ <button class="b" id="toc" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="t">Contents</span></button>
+ <a class="b o" href="Northfield-Safety-Supply-Catalog-2027.pdf" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg><span class="t">Download PDF</span></a>
+</header>
+<p class="hint" id="hint">Tap any button, product or page number in the catalog to jump to it. Pinch to zoom.</p>
+<main id="pages"><div class="load" id="load">Loading catalog…</div></main>
+<div class="toast" id="toast"></div>
+<script type="module">
+import * as pdfjsLib from './viewer/pdf.min.js';
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./viewer/pdf.worker.min.js', import.meta.url).href;
+const FILE='Northfield-Safety-Supply-Catalog-2027.pdf';
+const wrap=document.getElementById('pages'), pgEl=document.getElementById('pg');
+let pdf, pageEls=[], rendered=new Map();
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)};
+
+function goTo(n){const el=pageEls[n-1];if(!el)return;const y=el.getBoundingClientRect().top+scrollY-66;scrollTo({top:y,behavior:'smooth'});history.replaceState(null,'','#page='+n);}
+async function destToPage(dest){
+  try{ if(typeof dest==='string') dest=await pdf.getDestination(dest); if(!dest) return null;
+    const ref=dest[0]; return (typeof ref==='object'?await pdf.getPageIndex(ref):ref)+1; }catch(e){return null}
+}
+async function render(n){
+  if(rendered.has(n))return; rendered.set(n,true);
+  const page=await pdf.getPage(n), el=pageEls[n-1];
+  const base=page.getViewport({scale:1});
+  const cssW=el.clientWidth||base.width, dpr=Math.min(window.devicePixelRatio||1,2.5);
+  const vp=page.getViewport({scale:cssW/base.width*dpr});
+  const c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
+  el.prepend(c);
+  await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  // clickable links
+  const anns=await page.getAnnotations({intent:'display'});
+  const L=el.querySelector('.links');
+  for(const a of anns){
+    if(a.subtype!=='Link')continue;
+    const [x1,y1,x2,y2]=pdfjsLib.Util.normalizeRect(a.rect);
+    const link=document.createElement('a');
+    link.style.left=(x1/base.width*100)+'%';link.style.width=((x2-x1)/base.width*100)+'%';
+    link.style.top=((base.height-y2)/base.height*100)+'%';link.style.height=((y2-y1)/base.height*100)+'%';
+    if(a.url){
+      link.href=a.url;
+      if(/^https?:/.test(a.url)){ // links to our own site stay inside the demo
+        const local=a.url.replace(/^https:\/\/draganville-ship-it\.github\.io\/supplier-demos\/northfield\//,'../');
+        link.href=local; if(local===a.url){link.target='_blank';link.rel='noopener';}
+      }
+      link.title=a.url.startsWith('mailto:')?'Email Northfield':a.url.startsWith('tel:')?'Call Northfield':'Open link';
+    } else if(a.dest){
+      link.href='#';
+      link.addEventListener('click',async e=>{e.preventDefault();link.classList.add('flash');setTimeout(()=>link.classList.remove('flash'),600);
+        const t=await destToPage(a.dest);if(t)goTo(t);});
+    } else continue;
+    L.appendChild(link);
+  }
+}
+async function init(){
+  try{ pdf=await pdfjsLib.getDocument({url:FILE}).promise; }
+  catch(e){ document.getElementById('load').outerHTML=`<div class="err"><p><b>The catalog viewer couldn’t load.</b></p><p><a href="${FILE}">Open the PDF directly</a></p></div>`; return; }
+  document.getElementById('load').remove();
+  const p1=await pdf.getPage(1), v=p1.getViewport({scale:1});
+  for(let i=1;i<=pdf.numPages;i++){
+    const el=document.createElement('section');el.className='page';el.id='page-'+i;el.style.aspectRatio=`${v.width} / ${v.height}`;
+    el.innerHTML='<div class="links"></div>';wrap.appendChild(el);pageEls.push(el);
+  }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)render(+e.target.id.slice(5))}),{rootMargin:'800px 0px'});
+  pageEls.forEach(el=>io.observe(el));
+  const upd=()=>{const top=60;let n=1;for(let i=0;i<pageEls.length;i++){const r=pageEls[i].getBoundingClientRect();if(r.top-top<=r.height*0.4)n=i+1;else break}
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)n=pageEls.length;pgEl.textContent=`${n} / ${pdf.numPages}`};
+  addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  pgEl.textContent=`1 / ${pdf.numPages}`;
+  const m=location.hash.match(/page=(\d+)/);if(m)setTimeout(()=>goTo(+m[1]),300);
+}
+document.getElementById('toc').addEventListener('click',()=>goTo(2));
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!pdf)return;const w=pageEls[0].clientWidth;if(Math.abs(w-(render.w||w))<40){render.w=w;return}render.w=w;rendered.clear();pageEls.forEach(el=>{el.querySelector('canvas')?.remove();el.querySelector('.links').innerHTML=''});pageEls.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.bottom>-800&&r.top<innerHeight+800)render(i+1)})},250)});
+init();
+</script>
+</body>
+</html>

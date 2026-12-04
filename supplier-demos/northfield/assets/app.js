@@ -52,7 +52,7 @@
     el.innerHTML = `
 <div class="util"><div class="wrap">
   <span class="promo">Free freight on orders over $750 within Canada (excl. territories)</span>
-  <div class="util-r"><span class="hours">Customer service ${C.hours}</span><a href="tel:${C.tel}">${C.phone}</a><span class="sep"></span><a href="shipping.html">Shipping &amp; returns</a><a href="contact.html">Contact</a></div>
+  <div class="util-r"><span class="hours">Customer service ${C.hours}</span><a href="tel:${C.tel}">${C.phone}</a><span class="sep"></span><a href="catalog/Northfield-Safety-Supply-Catalog-2027.pdf" target="_blank" rel="noopener" class="dl">Download catalog (PDF)</a><span class="sep s2"></span><a href="shipping.html" class="ship">Shipping &amp; returns</a><a href="contact.html">Contact</a></div>
 </div></div>
 <header class="main"><div class="wrap hdr">
   <a class="logo" href="index.html" aria-label="Northfield Safety Supply home">${logo(false)}</a>
@@ -84,7 +84,7 @@
 <footer><div class="wrap ft-top">
   <div><a class="logo" href="index.html" style="color:#fff">${logo(true)}</a>
     <p style="margin:16px 0 4px">${C.address.join('<br>')}</p><p style="margin:0">${C.phone} · ${C.hours}</p></div>
-  <div><h4>Products</h4><ul>${NF.categories.map(c => `<li><a href="category.html?c=${c.id}">${c.name}</a></li>`).join('')}<li><a href="search.html?q=">All products</a></li></ul></div>
+  <div><h4>Products</h4><ul>${NF.categories.map(c => `<li><a href="category.html?c=${c.id}">${c.name}</a></li>`).join('')}<li><a href="search.html?q=">All products</a></li><li><a href="catalog/Northfield-Safety-Supply-Catalog-2027.pdf" target="_blank" rel="noopener">2027 catalog (PDF)</a></li></ul></div>
   <div><h4>Ordering</h4><ul><li><a href="quote.html">Request a quote</a></li><li><a href="shipping.html">Shipping &amp; freight</a></li><li><a href="shipping.html#returns">Returns</a></li><li><a href="contact.html?topic=account">Open a credit account</a></li></ul></div>
   <div><h4>Company</h4><ul><li><a href="about.html">About Northfield</a></li><li><a href="about.html#locations">Locations</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
 </div>

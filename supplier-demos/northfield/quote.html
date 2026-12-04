@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Request a quote | Northfield Safety Supply</title>
+<meta name="theme-color" content="#14284b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2314284b'/%3E%3Cpath d='M9 24V8h3.2l7 10.4V8H23v16h-3.1l-7.1-10.5V24z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.qlayout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:start;padding-bottom:20px}
+.steps{display:flex;gap:22px;font-size:12.5px;color:var(--muted);margin:0 0 18px;flex-wrap:wrap}
+.steps b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#c3c8d1;color:#fff;font-size:11px;margin-right:6px}
+.steps .on b{background:var(--navy)}.steps .on{color:var(--ink);font-weight:600}
+.lines{border:1px solid var(--line);border-radius:4px}
+.ql{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:16px;border-bottom:1px solid var(--line-2)}
+.ql:last-child{border-bottom:0}
+.ql .th{width:72px;height:72px;border-radius:3px;overflow:hidden}
+.ql .th img{width:100%;height:100%;object-fit:cover}
+.ql .t{font-weight:700;color:var(--ink);text-decoration:none;line-height:1.35}
+.ql a.t:hover{text-decoration:underline}
+.ql .s{font-size:12px;color:var(--muted);margin-top:2px}
+.ql .row{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.ql .qty{display:flex;border:1px solid #b9c0cc;border-radius:3px;height:34px}
+.ql .qty button{width:30px;border:0;background:#f5f6f8;font-size:16px;color:var(--ink)}
+.ql .qty input{width:50px;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;font:inherit;font-weight:600}
+.ql .rm{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:12.5px;padding:0}
+.ql .note{width:100%;margin-top:8px;font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:3px;padding:6px 9px}
+.ql .pr{text-align:right;white-space:nowrap;font-size:13px;color:var(--muted)}
+.ql .pr b{display:block;font-size:15px;color:var(--ink)}
+.tot{display:flex;justify-content:space-between;padding:14px 16px;background:var(--bg-soft);border-top:1px solid var(--line);font-size:14px}
+.tot b{font-size:17px;color:var(--ink)}
+.formbox{border:1px solid var(--line);border-radius:4px;padding:20px 20px 6px;position:sticky;top:14px}
+.formbox h2{font-size:17px;margin:0 0 4px}
+.formbox .sub{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+.radio{display:flex;gap:10px;flex-wrap:wrap}
+.radio label{display:flex;gap:7px;align-items:center;border:1px solid var(--line);border-radius:3px;padding:8px 12px;font-size:13px;font-weight:500;cursor:pointer}
+.radio input{width:auto;padding:0;margin:0}
+.radio input:checked+span{font-weight:700;color:var(--navy)}
+.empty{padding:50px 20px;text-align:center;border:1px dashed var(--line);border-radius:4px}
+@media (max-width:900px){.qlayout{grid-template-columns:1fr}.formbox{position:static}}
+@media (max-width:520px){.ql{grid-template-columns:56px 1fr}.ql .th{width:56px;height:56px}.ql .pr{grid-column:2;text-align:left}}
+</style>
+</head>
+<body data-active="quote">
+<div id="site-header"></div>
+<main class="wrap" id="main"></main>
+<div id="site-footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+const S=Site,{$,$$,esc,money,IMG}=S;
+const main=$('#main');
+function shell(){
+  const q=S.Quote.all();
+  if(!q.length){
+    main.innerHTML=`<div class="crumbs"><a href="index.html">Home</a><i>/</i><span>Request a quote</span></div><div class="page-hd"><h1>Request a quote</h1></div>
+    <div class="empty"><h2 style="font-size:18px;margin:0 0 6px">Your quote list is empty</h2><p style="color:var(--muted);margin:0 0 18px">Add products with the “Add to quote” button, then come back here to send one request for the whole order.</p>
+    <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${S.NF.categories.map(c=>`<a class="btn btn-ghost btn-sm" href="category.html?c=${c.id}">${c.name}</a>`).join('')}</p>
+    <p style="font-size:13px;color:var(--muted);margin-top:18px">Have a list already? <a href="contact.html?topic=list">Send it to our team</a> and we’ll build the quote for you.</p></div>`;
+    return false;
+  }
+  return true;
+}
+if(!shell()) return;
+
+main.innerHTML=`
+<div class="crumbs"><a href="index.html">Home</a><i>/</i><span>Request a quote</span></div>
+<div class="page-hd"><h1>Request a quote</h1><p>One request for your whole order. No payment is taken online — our inside sales team confirms pricing, stock and freight by email, usually the same business day.</p></div>
+<div class="steps"><span class="on"><b>1</b>Review products</span><span class="on"><b>2</b>Your details</span><span><b>3</b>Confirmation</span></div>
+<div class="qlayout">
+  <div>
+    <div class="lines" id="lines"></div>
+    <p style="font-size:13px;margin:12px 0 0"><a href="category.html?c=head">← Continue adding products</a></p>
+  </div>
+  <form class="formbox" id="qform" novalidate>
+    <h2>Your details</h2><p class="sub">Fields marked * are required.</p>
+    <div class="field"><label for="company">Company *</label><input id="company" name="company" autocomplete="organization"><span class="err">Enter your company name.</span></div>
+    <div class="grid2">
+      <div class="field"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name"><span class="err">Enter your name.</span></div>
+      <div class="field"><label for="phone">Phone <i>(optional)</i></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+    </div>
+    <div class="field"><label for="email">Work email *</label><input id="email" name="email" type="email" autocomplete="email"><span class="err">Enter a valid email address.</span></div>
+    <div class="field"><label>Delivery *</label><div class="radio"><label><input type="radio" name="delivery" value="ship" checked><span>Ship to site</span></label><label><input type="radio" name="delivery" value="pickup"><span>Pick up at a DC</span></label></div></div>
+    <div class="grid2" id="shipFields">
+      <div class="field"><label for="postal">Delivery postal code *</label><input id="postal" name="postal" autocomplete="postal-code" placeholder="e.g. L5N 6H8"><span class="err">Enter a Canadian postal code.</span></div>
+      <div class="field"><label for="needby">Needed by <i>(optional)</i></label><input id="needby" name="needby" type="date"></div>
+    </div>
+    <div class="field" id="pickFields" style="display:none"><label for="dc">Pick-up location</label><select id="dc" name="dc">${S.NF.company.dcs.map(d=>`<option>${d}</option>`).join('')}</select></div>
+    <div class="field"><label for="ref">PO or project reference <i>(optional)</i></label><input id="ref" name="ref"></div>
+    <div class="field"><label for="notes">Notes for our team <i>(optional)</i></label><textarea id="notes" name="notes" placeholder="Substitutions OK? Logo printing? Delivery window?"></textarea></div>
+    <label class="check"><input type="checkbox" id="account"> We’d like to open a credit account (net 30)</label>
+    <button class="btn btn-primary" type="submit" style="width:100%;margin-bottom:10px">Send quote request</button>
+    <p style="font-size:11.5px;color:var(--muted);margin:0 0 14px">Demo site: no request is sent and nothing is stored outside your browser. See our <a href="privacy.html">privacy notice</a>.</p>
+  </form>
+</div>`;
+
+function renderLines(){
+  const q=S.Quote.all();
+  if(!q.length){shell();return;}
+  const t=S.Quote.totals();
+  $('#lines').innerHTML=q.map(l=>{const d=S.Quote.describe(l);
+    return `<div class="ql"><span class="th ${d.img?'tile':''}">${d.img?`<img src="${IMG+d.img}" alt="">`:'<span class="ph-part">PART</span>'}</span>
+    <div>${d.href?`<a class="t" href="${d.href}">${esc(d.title)}</a>`:`<span class="t">${esc(d.title)}</span>`}<div class="s">${d.code} · ${d.unit}${d.price!==null?` · ${money(d.price)} / ${d.qtyWord}`:''}</div>
+      <div class="row"><div class="qty"><button type="button" data-dec="${l.id}" aria-label="Decrease">−</button><input value="${l.qty}" data-q="${l.id}" inputmode="numeric" aria-label="Quantity"><button type="button" data-inc="${l.id}" aria-label="Increase">+</button></div><span style="font-size:12.5px;color:var(--muted)">${d.qtyWord}${l.qty>1?(d.qtyWord==='box'?'es':'s'):''}</span><button type="button" class="rm" data-rm="${l.id}">Remove</button></div>
+      <input class="note" data-note="${l.id}" placeholder="Line note (optional) — e.g. colour mix, size split" value="${esc(l.note||'')}"></div>
+    <div class="pr">${d.ext===null?'<b>Volume quote</b>':`<b>${money(d.ext)}</b>`}est.</div></div>`}).join('')+
+    `<div class="tot"><span>${q.length} line${q.length>1?'s':''} · estimated subtotal before tax and freight</span><b>${money(t.sum)}${t.tbd?' +':''}</b></div>`;
+  $$('[data-dec]').forEach(b=>b.addEventListener('click',()=>{const l=S.Quote.all().find(x=>x.id===b.dataset.dec);S.Quote.set(l.id,l.qty-1)}));
+  $$('[data-inc]').forEach(b=>b.addEventListener('click',()=>{const l=S.Quote.all().find(x=>x.id===b.dataset.inc);S.Quote.set(l.id,l.qty+1)}));
+  $$('[data-q]').forEach(i=>i.addEventListener('change',()=>S.Quote.set(i.dataset.q,parseInt(i.value,10)||1)));
+  $$('[data-rm]').forEach(b=>b.addEventListener('click',()=>S.Quote.remove(b.dataset.rm)));
+  $$('[data-note]').forEach(i=>i.addEventListener('input',()=>S.Quote.note(i.dataset.note,i.value)));
+}
+document.addEventListener('quotechange',renderLines);
+renderLines();
+
+$$('input[name=delivery]').forEach(r=>r.addEventListener('change',()=>{const ship=$('input[name=delivery]:checked').value==='ship';$('#shipFields').style.display=ship?'':'none';$('#pickFields').style.display=ship?'none':'';}));
+
+$('#qform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$('#'+id).value.trim();
+  const ship=$('input[name=delivery]:checked').value==='ship';
+  const checks=[['company',v('company').length>1],['name',v('name').length>1],['email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))],['postal',!ship||/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/.test(v('postal'))]];
+  let first=null;checks.forEach(([id,ok])=>{const f=$('#'+id).closest('.field');f.classList.toggle('bad',!ok);if(!ok&&!first)first=$('#'+id);});
+  if(first){first.focus();return;}
+  const now=new Date();
+  const ref='Q-'+now.getFullYear()+'-'+String(Math.floor(10000+Math.random()*89999));
+  const lines=S.Quote.all().map(l=>{const d=S.Quote.describe(l);return {code:d.code,title:d.title,qty:l.qty,qtyWord:d.qtyWord,unit:d.unit,price:d.price,ext:d.ext,note:l.note||''}});
+  const t=S.Quote.totals();
+  const req={ref,date:now.toISOString(),company:v('company'),name:v('name'),email:v('email'),phone:v('phone'),delivery:ship?'Ship to '+v('postal').toUpperCase():'Pick up — '+v('dc'),needby:v('needby'),po:v('ref'),notes:v('notes'),account:$('#account').checked,lines,sum:t.sum,tbd:t.tbd};
+  try{sessionStorage.setItem('nf-last-quote',JSON.stringify(req));}catch(err){}
+  S.Quote.clear();
+  location.href='quote-sent.html?ref='+encodeURIComponent(ref);
+});
+})();
+</script>
+</body>
+</html>

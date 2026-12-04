@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quote request received | Northfield Safety Supply</title>
+<meta name="theme-color" content="#14284b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2314284b'/%3E%3Cpath d='M9 24V8h3.2l7 10.4V8H23v16h-3.1l-7.1-10.5V24z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.done{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:start;padding-bottom:20px}
+.okhd{display:flex;gap:14px;align-items:flex-start;margin:6px 0 18px}
+.okhd .ic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.okhd h1{margin:0 0 4px;font-size:24px}
+.ref{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--ink);font-size:15px}
+.next{list-style:none;padding:0;margin:0 0 22px;counter-reset:n}
+.next li{position:relative;padding:0 0 14px 34px;font-size:13.5px}
+.next li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.next b{color:var(--ink)}
+.mail{border:1px solid var(--line);border-radius:4px;overflow:hidden;font-size:13px}
+.mail .bar{background:var(--bg-soft);border-bottom:1px solid var(--line);padding:10px 14px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.mail .hd{padding:12px 16px;border-bottom:1px solid var(--line-2);display:grid;grid-template-columns:64px 1fr;gap:3px 10px;color:var(--muted)}
+.mail .hd b{color:var(--ink);font-weight:600}
+.mail .bd{padding:14px 16px}
+.mail table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}
+.mail th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:5px 6px}
+.mail td{border-bottom:1px solid var(--line-2);padding:6px;vertical-align:top}
+.mail td.n,.mail th.n{text-align:right;white-space:nowrap}
+.mail .kv{display:grid;grid-template-columns:130px 1fr;gap:3px 10px;margin:4px 0 0}
+.mail .kv span{color:var(--muted)}
+@media (max-width:900px){.done{grid-template-columns:1fr}}
+@media (max-width:520px){.mail .kv{grid-template-columns:1fr}.mail .hide-sm{display:none}}
+</style>
+</head>
+<body data-active="quote">
+<div id="site-header"></div>
+<main class="wrap" id="main"></main>
+<div id="site-footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+const S=Site,{$,esc,money}=S,C=S.NF.company;
+let r=null;try{r=JSON.parse(sessionStorage.getItem('nf-last-quote'));}catch(e){}
+const ref=S.qs('ref');
+if(!r||(ref&&r.ref!==ref)){
+  $('#main').innerHTML=`<div class="crumbs"><a href="index.html">Home</a><i>/</i><span>Quote request</span></div><div class="page-hd"><h1>No recent quote request</h1><p>This page shows the confirmation right after you send a quote request. <a href="quote.html">Go to your quote list</a>.</p></div>`;
+  return;
+}
+const d=new Date(r.date);
+const due=new Date(d);const h=d.getHours(),day=d.getDay();
+let replyBy;
+if(day>0&&day<6&&h<14) replyBy='today by 5:00 p.m. ET';
+else { do{due.setDate(due.getDate()+1);}while(due.getDay()===0||due.getDay()===6); replyBy=due.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})+' by noon ET'; }
+const rep={name:'Dana Kowalczyk',email:'d.kowalczyk@northfieldsafety.ca'};
+const totalTxt=money(r.sum)+(r.tbd?' + volume-priced lines':'');
+$('#main').innerHTML=`
+<div class="crumbs"><a href="index.html">Home</a><i>/</i><a href="quote.html">Request a quote</a><i>/</i><span>Confirmation</span></div>
+<div class="done">
+ <div>
+  <div class="okhd"><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span>
+   <div><h1>Quote request received</h1><p style="margin:0;color:var(--muted)">Reference <span class="ref">${r.ref}</span> · ${r.lines.length} line${r.lines.length>1?'s':''}</p></div></div>
+  <p>Thanks, ${esc(r.name.split(' ')[0])}. A copy of your request has been sent to <b>${esc(r.email)}</b>. Your inside sales rep will reply with a formal quote <b>${replyBy}</b>.</p>
+  <ol class="next">
+   <li><b>We check stock and freight.</b> Your rep confirms availability at the closest distribution centre and ${r.delivery.startsWith('Ship to ')?`prices freight to ${esc(r.delivery.slice(8))}`:`books a pick-up time at ${esc(r.delivery.replace('Pick up — ',''))}`}.</li>
+   <li><b>You get a formal quote by email.</b> Valid for 30 days, with volume pricing applied to every line.</li>
+   <li><b>Approve with a PO.</b> Reply to the quote or send your PO number. Orders approved before 2 p.m. ET ship the same day.</li>
+  </ol>
+  <div class="note-box" style="margin-bottom:20px">Questions about this request? Call ${C.phone} (${C.hours}) and quote reference <b>${r.ref}</b>.</div>
+  <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-navy" href="index.html">Back to home</a><a class="btn btn-ghost" href="search.html?q=">Keep browsing</a><button class="btn btn-ghost" type="button" onclick="window.print()">Print</button></p>
+  <p style="font-size:12px;color:var(--muted);margin-top:18px"><b>Demo note:</b> this is a sales demonstration. No email was sent and no data left your browser. The panel on the right shows the email the supplier’s sales team would receive.</p>
+ </div>
+ <div class="mail">
+  <div class="bar">What the sales team receives</div>
+  <div class="hd"><span>From</span><b>Website quote form &lt;quotes@northfieldsafety.ca&gt;</b><span>To</span><b>Inside Sales — ${rep.name}</b><span>Subject</span><b>New quote request ${r.ref} — ${esc(r.company)}</b></div>
+  <div class="bd">
+   <div class="kv"><span>Company</span><b>${esc(r.company)}</b><span>Contact</span><b>${esc(r.name)}</b><span>Email</span><b>${esc(r.email)}</b>${r.phone?`<span>Phone</span><b>${esc(r.phone)}</b>`:''}<span>Delivery</span><b>${esc(r.delivery)}</b>${r.needby?`<span>Needed by</span><b>${new Date(r.needby+'T12:00').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'})}</b>`:''}${r.po?`<span>PO / project</span><b>${esc(r.po)}</b>`:''}<span>Credit account</span><b>${r.account?'Wants to apply (send application)':'No'}</b></div>
+   <table><thead><tr><th>Item #</th><th>Description</th><th class="n">Qty</th><th class="n hide-sm">Est.</th></tr></thead><tbody>
+   ${r.lines.map(l=>`<tr><td style="white-space:nowrap;font-family:ui-monospace,Menlo,monospace">${l.code}</td><td>${esc(l.title)}<div style="color:var(--muted);font-size:11.5px">${esc(l.unit)}</div>${l.note?`<div style="font-size:11.5px">Note: ${esc(l.note)}</div>`:''}</td><td class="n">${l.qty} ${l.qtyWord}${l.qty>1?(l.qtyWord==='box'?'es':'s'):''}</td><td class="n hide-sm">${l.ext===null?'Volume':money(l.ext)}</td></tr>`).join('')}
+   </tbody></table>
+   <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--ink)"><span>Website estimate</span><span>${totalTxt}</span></div>
+   ${r.notes?`<p style="margin:12px 0 0"><span style="color:var(--muted)">Customer notes:</span><br>${esc(r.notes)}</p>`:''}
+   <p style="margin:12px 0 0;font-size:12px;color:var(--muted)">Reply within one business day. Received ${d.toLocaleString('en-CA',{dateStyle:'medium',timeStyle:'short'})}</p>
+  </div>
+ </div>
+</div>`;
+})();
+</script>
+</body>
+</html>

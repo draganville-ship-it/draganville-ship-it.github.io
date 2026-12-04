@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Products | Northfield Safety Supply</title>
+<meta name="theme-color" content="#14284b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2314284b'/%3E%3Cpath d='M9 24V8h3.2l7 10.4V8H23v16h-3.1l-7.1-10.5V24z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.layout{display:grid;grid-template-columns:230px 1fr;gap:32px;padding-bottom:30px}
+.filters h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+.fgroup{border-top:1px solid var(--line);padding:16px 0}
+.fgroup:first-child{border-top:0;padding-top:0}
+.fgroup label{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink);margin-bottom:8px;cursor:pointer}
+.fgroup label span{margin-left:auto;color:var(--muted);font-size:12px}
+.fgroup a{display:block;font-size:13.5px;color:var(--ink);text-decoration:none;padding:4px 0}
+.fgroup a.on{font-weight:700;color:var(--navy)}
+.fgroup a:hover{color:var(--orange-dk)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;font-size:13px;color:var(--muted)}
+.toolbar select{font:inherit;font-size:13px;border:1px solid #b9c0cc;border-radius:3px;padding:7px 10px;color:var(--ink);background:#fff}
+.cards{grid-template-columns:repeat(3,1fr)}
+.empty{padding:40px;text-align:center;border:1px dashed var(--line);border-radius:4px;color:var(--muted)}
+.cat-banner{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
+.fbtn{display:none}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .filters{display:none;border:1px solid var(--line);border-radius:4px;padding:16px;margin-bottom:6px}
+  .filters.open{display:block}
+  .fbtn{display:inline-flex}
+  .cards{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body data-active="">
+<div id="site-header"></div>
+<main class="wrap" id="main"></main>
+<div id="site-footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+const S=Site,{$,$$,esc}=S;
+const c=S.cat(S.qs('c'))||S.NF.categories[0];
+document.body.dataset.active=c.id;
+document.title=c.name+' | Northfield Safety Supply';
+const all=S.NF.products.filter(p=>p.cat===c.id);
+const stds=[...new Set(all.map(p=>p.standard))];
+
+$('#main').innerHTML=`
+<div class="crumbs"><a href="index.html">Home</a><i>/</i><span>${c.name}</span></div>
+<div class="page-hd cat-banner"><div><h1>${c.name}</h1><p>${esc(c.blurb)}</p></div></div>
+<div class="layout">
+  <aside class="filters" id="filters">
+    <div class="fgroup"><h3>Category</h3>${S.NF.categories.map(x=>`<a href="category.html?c=${x.id}" class="${x.id===c.id?'on':''}">${x.name} <span style="color:var(--muted);font-weight:400">(${S.NF.products.filter(p=>p.cat===x.id).length})</span></a>`).join('')}</div>
+    <div class="fgroup"><h3>Availability</h3><label><input type="checkbox" id="fStock"> Ships today from Mississauga</label></div>
+    <div class="fgroup"><h3>Standard</h3>${stds.map(s=>`<label><input type="checkbox" class="fStd" value="${esc(s)}"> ${esc(s)}<span>${all.filter(p=>p.standard===s).length}</span></label>`).join('')}</div>
+    <div class="fgroup"><h3>Need help choosing?</h3><p style="font-size:13px;margin:0 0 10px">Our inside sales team can match products to your site’s hazards.</p><a href="contact.html?topic=question" style="font-weight:700;color:var(--navy-2)">Contact sales →</a></div>
+  </aside>
+  <div>
+    <div class="toolbar"><span id="count"></span><span style="display:flex;gap:8px;align-items:center"><button class="mini fbtn" id="fToggle">Filters</button><label for="sort" class="sr">Sort</label><select id="sort"><option value="rel">Sort: Recommended</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="az">Name: A–Z</option></select></span></div>
+    <div class="cards" id="grid"></div>
+  </div>
+</div>`;
+
+function render(){
+  const inStock=$('#fStock').checked, sel=$$('.fStd:checked').map(x=>x.value), sort=$('#sort').value;
+  let list=all.filter(p=>(!inStock||p.options.some(o=>o.stock[0]>0))&&(!sel.length||sel.includes(p.standard)));
+  const pr=p=>p.priceIsUnit?p.tiers[0].each/p.unitQty:p.tiers[0].each;
+  if(sort==='lo')list.sort((a,b)=>pr(a)-pr(b)); if(sort==='hi')list.sort((a,b)=>pr(b)-pr(a)); if(sort==='az')list.sort((a,b)=>a.short.localeCompare(b.short));
+  $('#count').textContent=`${list.length} product${list.length===1?'':'s'}`;
+  $('#grid').innerHTML=list.length?list.map(p=>S.card(p)).join(''):`<div class="empty" style="grid-column:1/-1">No products match these filters. <a href="category.html?c=${c.id}">Clear filters</a></div>`;
+}
+$('#fStock').addEventListener('change',render);$$('.fStd').forEach(x=>x.addEventListener('change',render));$('#sort').addEventListener('change',render);
+$('#fToggle').addEventListener('click',()=>$('#filters').classList.toggle('open'));
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Product | Northfield Safety Supply</title>
+<meta name="theme-color" content="#14284b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2314284b'/%3E%3Cpath d='M9 24V8h3.2l7 10.4V8H23v16h-3.1l-7.1-10.5V24z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.pdp{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:48px;padding:20px 0 40px}
+.gallery{display:grid;grid-template-columns:76px 1fr;gap:14px;align-self:start;position:sticky;top:14px}
+.gallery.single{grid-template-columns:1fr}
+.gallery.single .thumbs{display:none}
+.thumbs{display:flex;flex-direction:column;gap:10px}
+.thumbs button{padding:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;aspect-ratio:1}
+.thumbs button.on{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.stage{border-radius:3px;position:relative;aspect-ratio:1;overflow:hidden}
+.stage img{width:100%;height:100%;object-fit:cover}
+.stage-cap{position:absolute;left:12px;bottom:10px;font-size:11.5px;color:var(--muted);background:rgba(255,255,255,.85);padding:2px 7px;border-radius:2px}
+.brandline{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.ids{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.ids b{color:var(--ink);font-weight:600}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.badge{font-size:11.5px;font-weight:700;color:var(--navy);border:1px solid #c5cede;background:#f3f6fb;padding:3px 8px;border-radius:2px;letter-spacing:.02em}
+.badge.warn{color:var(--amber);border-color:#ecd3a8;background:#fdf7ec}
+.lede{margin:0 0 18px;max-width:560px}
+.box{border:1px solid var(--line);border-radius:4px}
+.opt{padding:16px 18px;border-bottom:1px solid var(--line-2)}
+.opt-label{font-size:13px;color:var(--ink);margin-bottom:9px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:3px;padding:6px 11px;font-size:13px;color:var(--ink)}
+.sw.has-i{padding-left:7px}
+.sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.sw.on{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.sw .bo{font-size:10.5px;color:var(--amber);font-weight:700}
+.opt-note{font-size:12px;color:var(--muted);margin-top:8px}
+.opt-note:empty{display:none}
+.tiers{width:100%;border-collapse:collapse;font-size:13px}
+.tiers th{text-align:left;font-weight:600;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;padding:0 0 6px}
+.tiers td{padding:7px 0;border-top:1px solid var(--line-2);color:var(--ink)}
+.tiers td:last-child,.tiers th:last-child{text-align:right}
+.tiers tr.on td{font-weight:700}
+.tiers tr.on td:first-child{position:relative}
+.tiers tr.on td:first-child:before{content:"";position:absolute;left:-18px;top:6px;bottom:6px;width:3px;background:var(--orange)}
+.price-note{font-size:12px;color:var(--muted);margin-top:8px}
+.buy{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.qty{display:flex;border:1px solid #b9c0cc;border-radius:3px;height:46px}
+.qty button{width:40px;border:0;background:#f5f6f8;color:var(--ink);font-size:18px}
+.qty button:hover{background:#eceef2}
+.qty input{width:58px;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;font:inherit;font-size:15px;font-weight:600;color:var(--ink)}
+.qty-unit{align-self:center;font-size:12.5px;color:var(--muted);margin-right:auto}
+.line-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-size:13px;color:var(--muted)}
+.line-total b{font-size:18px;color:var(--ink)}
+.stock{width:100%;border-collapse:collapse;font-size:13px}
+.stock td{padding:6px 0;border-top:1px solid var(--line-2)}
+.stock tr:first-child td{border-top:0}
+.stock td:last-child{text-align:right;font-weight:600}
+.ship-note{display:flex;gap:10px;font-size:13px;color:var(--ink);padding:12px 18px;background:var(--bg-soft);border-top:1px solid var(--line-2);border-radius:0 0 4px 4px}
+.ship-note svg{flex:none;margin-top:2px}
+.aside-links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-top:14px}
+.aside-links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600}
+.aside-links a:hover{text-decoration:underline}
+.tabs-wrap{border-top:1px solid var(--line);padding-top:8px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{background:none;border:0;padding:14px 16px;font-weight:700;font-size:14px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button.on{color:var(--navy);border-bottom-color:var(--navy)}
+.panel{display:none;padding:26px 0 10px}
+.panel.on{display:block}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:48px}
+.panel h3{font-size:15px;color:var(--ink);margin:0 0 10px}
+.panel ul{margin:0;padding-left:18px}
+.panel li{margin:0 0 6px}
+.glance{border:1px solid var(--line);border-radius:4px;padding:16px 18px;background:var(--bg-soft);align-self:start}
+.glance dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:13px}
+.glance dt{color:var(--muted)}
+.glance dd{margin:0;color:var(--ink);font-weight:600}
+.specs{width:100%;border-collapse:collapse;font-size:13.5px}
+.specs th{width:38%;text-align:left;font-weight:600;color:var(--ink);background:var(--bg-soft);padding:9px 12px;border:1px solid var(--line-2);vertical-align:top}
+.specs td{padding:9px 12px;border:1px solid var(--line-2);vertical-align:top}
+.specs tr.grp th{background:#e9edf3;color:var(--navy);text-transform:uppercase;font-size:11.5px;letter-spacing:.06em}
+.docs{list-style:none;padding:0!important;margin:0;max-width:680px}
+.docs li{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line-2);margin:0!important}
+.docs .ft{width:34px;height:40px;border:1px solid #c9ced6;border-radius:2px;display:grid;place-items:end center;font-size:9px;font-weight:800;color:var(--red);padding-bottom:5px;flex:none;background:linear-gradient(225deg,#e8ebf0 9px,#fff 9px)}
+.docs .meta{font-size:12px;color:var(--muted)}
+.docs a{margin-left:auto;font-weight:600;font-size:13px;text-decoration:none;white-space:nowrap}
+.notfound{padding:60px 0;text-align:center}
+@media (max-width:860px){
+  .pdp{grid-template-columns:1fr;gap:26px}
+  .gallery{position:static;grid-template-columns:1fr}
+  .thumbs{flex-direction:row;order:2}
+  .thumbs button{width:64px}
+  .two{grid-template-columns:1fr;gap:28px}
+  .acc .hide-sm{display:none}
+}
+@media (max-width:520px){
+  .buy .btn{flex:1}
+  .qty-unit{flex-basis:100%;order:3;margin:0}
+}
+</style>
+</head>
+<body data-active="">
+<div id="site-header"></div>
+<main class="wrap" id="main"></main>
+<div id="site-footer"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+const S=Site, {$,$$,esc,money,IMG}=S, C=S.NF.company;
+const p=S.product(S.qs('p'));
+const main=$('#main');
+if(!p){
+  document.title='Product not found | Northfield Safety Supply';
+  main.innerHTML=`<div class="notfound"><h1>We couldn’t find that product</h1><p>It may have been discontinued or the link is incomplete.</p><p><a class="btn btn-primary" href="search.html?q=">Browse all products</a></p></div>`;
+  return;
+}
+const c=S.cat(p.cat);
+document.body.dataset.active=p.cat;
+document.title=p.short+' — '+p.sku+' | Northfield Safety Supply';
+const shownName=p.shownIn?(p.options.find(o=>o.key===p.shownIn)||{}).name:null;
+const parts=(p.accessories||[]).map(S.part).filter(Boolean);
+const related=(p.related||[]).map(S.product).filter(Boolean);
+const hasSwatch=p.options.some(o=>o.hex);
+const priceHead=p.priceIsUnit?`<th>Qty (${p.unit}s)</th><th>Per ${p.unit}</th><th>${p.unitQty} ${p.unitWord}</th>`:`<th>Qty (${p.unit}s of ${p.unitQty})</th><th>Per ${p.priceUnit}</th><th>Per ${p.unit}</th>`;
+const glance=p.specs.flatMap(g=>g[1]).slice(0,5);
+
+main.innerHTML=`
+<div class="crumbs"><a href="index.html">Home</a><i>/</i><a href="category.html?c=${c.id}">${c.name}</a><i>/</i><span>${p.sku}</span></div>
+<div class="pdp">
+  <div class="gallery ${p.images.length<2?'single':''}">
+    <div class="thumbs">${p.images.map((g,i)=>`<button class="tile${i?'':' on'}" data-i="${i}" aria-label="${esc(g.cap)}"><img src="${IMG+g.f}" alt=""></button>`).join('')}</div>
+    <div class="stage tile"><img id="stageImg" src="${IMG+p.images[0].f}" alt="${esc(p.short)}"><span class="stage-cap" id="stageCap"></span></div>
+  </div>
+  <div>
+    <div class="brandline">${esc(p.series)}</div>
+    <h1>${esc(p.name)}</h1>
+    <div class="ids"><span>Item # <b id="itemNo"></b></span><span>Mfr. part # <b>${p.mfr}</b></span><span>UPC <b id="upc"></b></span></div>
+    <div class="badges">${p.badges.map(b=>`<span class="badge${/not /i.test(b)?' warn':''}">${esc(b)}</span>`).join('')}</div>
+    <p class="lede">${esc(p.lede)}</p>
+    <div class="box">
+      <div class="opt">
+        <div class="opt-label">${p.optLabel}: <b id="optName"></b></div>
+        <div class="swatches">${p.options.map(o=>`<button class="sw${o.hex&&hasSwatch&&p.optLabel!=='Visor'?' has-i':''}" data-k="${o.key}">${o.hex&&hasSwatch&&p.optLabel!=='Visor'?`<i style="background:${o.hex}"></i>`:''}${esc(o.name)}${S.totalStock(o)?'':' <span class="bo">Back-ordered</span>'}</button>`).join('')}</div>
+        <div class="opt-note" id="optNote"></div>
+      </div>
+      <div class="opt">
+        <table class="tiers" aria-label="Volume pricing"><thead><tr>${priceHead}</tr></thead><tbody id="tierRows"></tbody></table>
+        <div class="price-note">Prices in CAD, before taxes. Contract pricing available for accounts — <a href="contact.html?topic=account">open an account</a>.</div>
+      </div>
+      <div class="opt">
+        <div class="buy">
+          <div class="qty"><button type="button" id="qMinus" aria-label="Decrease quantity">−</button><input id="qty" type="text" inputmode="numeric" value="1" aria-label="Quantity"><button type="button" id="qPlus" aria-label="Increase quantity">+</button></div>
+          <span class="qty-unit">${p.unit} = ${p.unitQty} ${p.unitWord}</span>
+          <button class="btn btn-primary" id="addQuote">Add to quote</button>
+        </div>
+        <div class="line-total"><span id="lineDesc"></span><span>Est. <b id="lineTotal"></b></span></div>
+      </div>
+      <div class="opt" style="border-bottom:0">
+        <div class="opt-label"><b>Availability</b> <span style="color:var(--muted)">by distribution centre</span></div>
+        <table class="stock" id="stockRows"></table>
+      </div>
+      <div class="ship-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14284b" stroke-width="1.8" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span id="shipNote"></span></div>
+    </div>
+    <div class="aside-links">
+      <a href="spec/${p.sku}.pdf" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Spec sheet (PDF)</a>
+      <a href="contact.html?topic=question&sku=${p.sku}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg>Ask a product question</a>
+    </div>
+  </div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs" role="tablist">
+    <button class="on" data-tab="ov">Overview</button><button data-tab="sp">Specifications</button><button data-tab="dc">Documents</button><button data-tab="sh">Shipping &amp; returns</button>
+  </div>
+  <div class="panel on" id="p-ov"><div class="two">
+    <div><h3>Features</h3><ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+      <h3 style="margin-top:22px">Typical applications</h3><p style="margin:0">${esc(p.applications)}</p>
+      ${p.print?`<h3 style="margin-top:22px">Custom logo printing</h3><p style="margin:0">One- or two-colour pad printing on front or sides. Minimum 5 cases per colour, adds 7–10 business days. <a href="contact.html?topic=print&sku=${p.sku}">Request a print proof</a>.</p>`:''}
+    </div>
+    <div class="glance"><h3>At a glance</h3><dl>${glance.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}<dt>Sold by</dt><dd>${p.unit[0].toUpperCase()+p.unit.slice(1)} of ${p.unitQty} ${p.unitWord}</dd></dl></div>
+  </div></div>
+  <div class="panel" id="p-sp"><table class="specs">${p.specs.map(g=>`<tr class="grp"><th colspan="2">${esc(g[0])}</th></tr>`+g[1].map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')).join('')}</table></div>
+  <div class="panel" id="p-dc"><ul class="docs">
+    <li><span class="ft">PDF</span><div><b style="color:var(--ink)">Product specification sheet</b><div class="meta">${p.sku} · Rev. C · March 2026 · 2 pages</div></div><a href="spec/${p.sku}.pdf" target="_blank" rel="noopener">Download</a></li>
+    <li><span class="ft">PDF</span><div><b style="color:var(--ink)">Certificate of compliance</b><div class="meta">Available to account holders on request</div></div><a href="contact.html?topic=docs&sku=${p.sku}">Request</a></li>
+  </ul></div>
+  <div class="panel" id="p-sh"><div class="two">
+    <div><h3>Shipping</h3><ul><li>In-stock orders placed by 2:00 p.m. ET ship the same business day.</li><li>Free freight on orders over $750 before tax, within Canada (excluding NU, NT, YT).</li><li>Orders of 10+ cases ship palletized; liftgate delivery on request.</li><li>Ships from ${C.dcs.join(', ')} — whichever is closest with stock.</li></ul></div>
+    <div><h3>Returns</h3><ul><li>Unopened ${p.unit}s may be returned within 30 days with an RMA number.</li><li>A 15% restocking fee applies to non-defective returns.</li><li>Custom-printed products are non-returnable.</li></ul><p><a href="shipping.html">Full shipping &amp; returns policy</a></p></div>
+  </div></div>
+</div>
+
+${parts.length?`<section class="block"><h2>Accessories &amp; replacement parts</h2><p class="sub">Compatible with ${esc(p.short)}.</p><table class="acc"><thead><tr><th>Item #</th><th>Description</th><th class="hide-sm">Sold by</th><th class="num">Price</th><th class="num"></th></tr></thead><tbody>${S.partRows(parts)}</tbody></table></section>`:''}
+
+<section class="block"><h2>Frequently ordered with</h2><p class="sub">Based on orders from construction and warehouse accounts.</p><div class="cards">${related.map(r=>S.card(r)).join('')}</div></section>`;
+
+/* ---- state ---- */
+let cur=p.options[0], qty=1, img=0;
+function setStage(i){img=i;const g=p.images[i];$('#stageImg').src=IMG+g.f;$('#stageImg').alt=p.short+', '+g.cap.toLowerCase();
+  $('#stageCap').textContent=g.cap+(shownName&&cur.key!==p.shownIn?' · shown in '+shownName.toLowerCase():'');
+  $$('.thumbs button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));}
+$$('.thumbs button').forEach(b=>b.addEventListener('click',()=>setStage(+b.dataset.i)));
+
+function selectOpt(k){
+  cur=p.options.find(o=>o.key===k);
+  $$('.sw').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  $('#optName').textContent=cur.name;
+  $('#itemNo').textContent=p.sku+'-'+cur.key;
+  $('#upc').textContent=cur.upc;
+  $('#optNote').textContent=shownName&&cur.key!==p.shownIn?`Photos show ${shownName.toLowerCase()}. Everything except the ${p.optLabel.toLowerCase()} is identical.`:'';
+  setStage(img);
+  const tot=S.totalStock(cur);
+  $('#stockRows').innerHTML=cur.stock.map((n,i)=>{const cls=n===0?'out':n<200?'low':'in';return `<tr><td>${C.dcs[i]}</td><td class="${cls}"><span class="dot"></span>${n===0?'Out of stock':n.toLocaleString('en-CA')+' '+p.unitWord}</td></tr>`}).join('');
+  $('#shipNote').innerHTML=tot===0?`<span><b>Back-ordered.</b> Next shipment expected <b>${cur.eta||'within 3–4 weeks'}</b>. Add it to your quote to reserve stock from the incoming container.</span>`:cur.stock[0]>0?`Order by <b>2:00 p.m. ET</b> for same-day shipping from Mississauga. Typical delivery 1–3 business days in ON &amp; QC.`:`Ships from ${C.dcs[cur.stock.findIndex(n=>n>0)]} — typical delivery 2–5 business days.`;
+  $('#addQuote').textContent=tot===0?'Add to quote (back-order)':'Add to quote';
+}
+$$('.sw').forEach(b=>b.addEventListener('click',()=>selectOpt(b.dataset.k)));
+
+function renderTiers(){
+  const t=S.tierFor(p,qty);
+  $('#tierRows').innerHTML=p.tiers.map(x=>{const rng=x.max===null?`${x.min}+`:`${x.min}–${x.max}`;const per=x.each===null?'Volume quote':money(x.each);const blk=x.each===null?'Contact sales':money(p.priceIsUnit?x.each:x.each*p.unitQty);return `<tr class="${x===t?'on':''}"><td>${rng} ${p.unit}s</td><td>${per}</td><td>${blk}</td></tr>`}).join('');
+  $('#lineDesc').textContent=`${qty} ${p.unit}${qty>1?(p.unit==='box'?'es':'s'):''} · ${(qty*p.unitQty).toLocaleString('en-CA')} ${p.unitWord}`;
+  const up=S.unitPrice(p,qty);
+  $('#lineTotal').textContent=up===null?'Volume quote':money(up*qty);
+}
+function setQty(n){qty=Math.max(1,Math.min(9999,parseInt(n,10)||1));$('#qty').value=qty;renderTiers();}
+$('#qMinus').addEventListener('click',()=>setQty(qty-1));
+$('#qPlus').addEventListener('click',()=>setQty(qty+1));
+$('#qty').addEventListener('change',e=>setQty(e.target.value));
+$('#qty').addEventListener('input',e=>{if(/^\d+$/.test(e.target.value)){qty=Math.max(1,+e.target.value);renderTiers();}});
+$('#addQuote').addEventListener('click',()=>{S.Quote.add({type:'product',sku:p.sku,opt:cur.key,qty});S.openDrawer();});
+
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.panel').forEach(x=>x.classList.toggle('on',x.id==='p-'+b.dataset.tab));}));
+S.bindPartButtons(main);
+
+selectOpt(p.options[0].key);setQty(1);
+})();
+</script>
+</body>
+</html>

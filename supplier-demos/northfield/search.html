@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Search | Northfield Safety Supply</title>
+<meta name="theme-color" content="#14284b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2314284b'/%3E%3Cpath d='M9 24V8h3.2l7 10.4V8H23v16h-3.1l-7.1-10.5V24z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.empty{padding:40px 20px;text-align:center;border:1px dashed var(--line);border-radius:4px}
+.sugs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.sugs a{border:1px solid var(--line);border-radius:14px;padding:4px 12px;font-size:13px;text-decoration:none}
+@media (max-width:860px){.acc .hide-sm{display:none}}
+</style>
+</head>
+<body data-active="">
+<div id="site-header"></div>
+<main class="wrap" id="main"></main>
+<div id="site-footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+const S=Site,{$,esc}=S;
+const q=(S.qs('q')||'').trim();
+document.title=(q?`“${q}” — Search`:'All products')+' | Northfield Safety Supply';
+const r=S.search(q);
+const n=r.products.length+r.parts.length;
+const tips=['hard hat','glasses','gloves','Class E','NSS-HH-1140','chin strap'];
+$('#main').innerHTML=`
+<div class="crumbs"><a href="index.html">Home</a><i>/</i><span>${q?'Search':'All products'}</span></div>
+<div class="page-hd"><h1>${q?`Results for “${esc(q)}”`:'All products'}</h1><p>${n} result${n===1?'':'s'}${q?` · <a href="search.html?q=">show all products</a>`:''}</p></div>
+${r.products.length?`<div class="cards" style="margin-bottom:34px">${r.products.map(p=>S.card(p)).join('')}</div>`:''}
+${r.parts.length?`<section class="block"><h2>Accessories &amp; parts</h2><p class="sub">Sold individually or in small packs.</p><table class="acc"><thead><tr><th>Item #</th><th>Description</th><th class="hide-sm">Sold by</th><th class="num">Price</th><th class="num"></th></tr></thead><tbody>${S.partRows(r.parts)}</tbody></table></section>`:''}
+${n?'':`<div class="empty"><h2 style="margin:0 0 6px;font-size:18px">No products match “${esc(q)}”</h2><p style="margin:0;color:var(--muted)">Check the spelling, try an item number, or ask our team — we source products we don’t list.</p><div class="sugs">${tips.map(t=>`<a href="search.html?q=${encodeURIComponent(t)}">${t}</a>`).join('')}</div><p style="margin-top:18px"><a class="btn btn-navy btn-sm" href="contact.html?topic=source&q=${encodeURIComponent(q)}">Ask us to source it</a></p></div>`}`;
+S.bindPartButtons($('#main'));
+})();
+</script>
+</body>
+</html>

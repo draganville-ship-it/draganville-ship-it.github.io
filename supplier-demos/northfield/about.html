@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>About us | Northfield Safety Supply</title>
+<meta name="theme-color" content="#14284b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2314284b'/%3E%3Cpath d='M9 24V8h3.2l7 10.4V8H23v16h-3.1l-7.1-10.5V24z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start;margin-bottom:40px}
+.ab img{width:100%;border-radius:4px;aspect-ratio:4/3;object-fit:cover}
+.ab p{font-size:15px}
+.locs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:30px}
+.loc{border:1px solid var(--line);border-radius:4px;padding:18px}
+.loc h3{margin:0 0 2px;font-size:16px;color:var(--ink)}
+.loc .t{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--orange-dk);font-weight:700;margin-bottom:10px}
+.loc p{margin:0 0 4px;font-size:13.5px}
+.banner{border-radius:4px;width:100%;height:260px;object-fit:cover;margin-bottom:30px}
+h2.s{font-size:22px;color:var(--ink);margin:0 0 16px}
+@media (max-width:860px){.ab,.locs{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-active="about">
+<div id="site-header"></div>
+<main class="wrap" id="main">
+<div class="crumbs"><a href="index.html">Home</a><i>/</i><span>About us</span></div>
+<div class="page-hd"><h1>About Northfield Safety Supply</h1></div>
+<div class="ab">
+ <div>
+  <p>Northfield is a Canadian distributor focused on three things: head, eye and hand protection. We sell to contractors, manufacturers, municipalities and facility managers who buy PPE by the case and need it on site this week, not next month.</p>
+  <p>Keeping our range narrow means we can hold real depth of stock in every colour and size, answer technical questions without a callback, and price volume orders sharply.</p>
+  <p>Every order goes through a named inside sales rep. You send one quote request for the whole job; your rep checks stock across our three distribution centres, prices freight to your site and replies the same business day.</p>
+  <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="search.html?q=">Browse the catalog</a><a class="btn btn-ghost" href="contact.html">Contact our team</a></p>
+ </div>
+ <img src="../assets/img/site-eyewear.jpg" alt="Worker wearing safety glasses and hard hat" loading="lazy">
+</div>
+<img class="banner" src="../assets/img/dc-warehouse.jpg" alt="Warehouse aisles with stocked pallet racking" loading="lazy">
+<section id="locations">
+ <h2 class="s">Locations</h2>
+ <div class="locs" id="locs"></div>
+ <p style="font-size:13px;color:var(--muted)">Will-call pick-up is available at all three locations. Request a quote and choose “Pick up at a DC”, and your rep will confirm a pick-up time.</p>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+const S=Site,C=S.NF.company;
+const L=[
+ {t:'Head office & DC',city:'Mississauga, ON',a:C.address,tel:C.phone,telh:C.tel,serves:'Ontario, Atlantic Canada'},
+ {t:'Distribution centre',city:'Laval, QC',a:['1875 boul. Industriel','Laval, QC H7S 1P6'],tel:'450-555-0178',telh:'+14505550178',serves:'Québec — service en français'},
+ {t:'Distribution centre',city:'Calgary, AB',a:['Bay 9 – 4410 72 Avenue SE','Calgary, AB T2C 2G5'],tel:'403-555-0119',telh:'+14035550119',serves:'Alberta, BC, Prairies'}
+];
+S.$('#locs').innerHTML=L.map(l=>`<div class="loc"><div class="t">${l.t}</div><h3>${l.city}</h3><p>${l.a.join('<br>')}</p><p><a href="tel:${l.telh}">${l.tel}</a></p><p style="color:var(--muted)">Serves ${l.serves}<br>Will-call: Mon–Fri 7:30–16:00 local</p></div>`).join('');
+if(location.hash==='#locations')setTimeout(()=>document.getElementById('locations').scrollIntoView(),50);
+})();
+</script>
+</body>
+</html>

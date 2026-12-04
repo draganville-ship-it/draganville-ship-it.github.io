@@ -36,7 +36,7 @@ ul.f{margin:0 0 8pt;padding-left:11pt}ul.f li{margin-bottom:2pt}
 .btn.n{background:#14284b;border-color:#14284b;color:#fff}
 .btns{display:flex;gap:6pt;flex-wrap:wrap}
 .tile{background:#f2f2f0;border-radius:3pt;overflow:hidden;position:relative;display:block}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .marks{display:flex;gap:4pt;flex-wrap:wrap;margin:0 0 8pt}
 .marks span{border:.75pt solid #14284b;color:#14284b;font-weight:700;font-size:6.8pt;padding:1.5pt 4pt;border-radius:1.5pt;letter-spacing:.02em}
 .sw{display:inline-block;width:7.5pt;height:7.5pt;border-radius:50%;border:.5pt solid rgba(0,0,0,.25);vertical-align:-1pt;margin-right:4pt}
@@ -94,7 +94,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 <script src="../northfield/assets/data.js"></script>
 <script>
 (function(){
-const NF=window.NF,C=NF.company,IMG='../assets/img/';
+const NF=window.NF,C=NF.company,IMG='../assets/img/pdf/';
 const SITE='https://draganville-ship-it.github.io/supplier-demos/northfield/';
 const EMAIL='sales@northfieldsafety.ca';
 const P=s=>NF.products.find(p=>p.sku===s), PART=s=>NF.parts.find(p=>p.sku===s);

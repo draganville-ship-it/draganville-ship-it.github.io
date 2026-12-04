@@ -31,6 +31,8 @@ html,body{margin:0;background:#2b3240;font:14px/1.4 "Helvetica Neue",Helvetica,A
 .load{padding:60px 20px;text-align:center;color:#c9d3e3}
 .err{background:#fff;color:#1c2230;border-radius:4px;padding:20px;max-width:520px;margin:40px auto;text-align:center}
 .err a{color:#1d3863;font-weight:700}
+.rot{display:none;color:#f3a46f;font-weight:600}
+@media (orientation:portrait) and (max-width:640px){.rot{display:inline}}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1c2230;color:#fff;padding:9px 14px;border-radius:3px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
 .toast.on{opacity:1}
 @media (max-width:640px){.brand small,.b .t{display:none}.bar{gap:8px;padding:0 10px}#pages{padding:10px 6px 50px;gap:10px}}
@@ -44,7 +46,7 @@ html,body{margin:0;background:#2b3240;font:14px/1.4 "Helvetica Neue",Helvetica,A
  <button class="b" id="toc" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="t">Contents</span></button>
  <a class="b o" href="Northfield-Safety-Supply-Catalog-2027.pdf" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg><span class="t">Download PDF</span></a>
 </header>
-<p class="hint" id="hint">Tap any button, product or page number in the catalog to jump to it. Pinch to zoom.</p>
+<p class="hint" id="hint"><span class="rot">Turn your phone sideways for bigger pages. </span>Tap any button, product or page number to jump to it. Pinch to zoom.</p>
 <main id="pages"><div class="load" id="load">Loading catalog…</div></main>
 <div class="toast" id="toast"></div>
 <script type="module">
@@ -52,7 +54,7 @@ import * as pdfjsLib from './viewer/pdf.min.js';
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./viewer/pdf.worker.min.js', import.meta.url).href;
 const FILE='Northfield-Safety-Supply-Catalog-2027.pdf';
 const wrap=document.getElementById('pages'), pgEl=document.getElementById('pg');
-let pdf, pageEls=[], rendered=new Map();
+let pdf, pageEls=[];
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)};
 
 function goTo(n){const el=pageEls[n-1];if(!el)return;const y=el.getBoundingClientRect().top+scrollY-66;scrollTo({top:y,behavior:'smooth'});history.replaceState(null,'','#page='+n);}
@@ -60,16 +62,28 @@ async function destToPage(dest){
   try{ if(typeof dest==='string') dest=await pdf.getDestination(dest); if(!dest) return null;
     const ref=dest[0]; return (typeof ref==='object'?await pdf.getPageIndex(ref):ref)+1; }catch(e){return null}
 }
+const quality=new Map(), linked=new Set(), busy=new Map();
+function zoomLevel(){return Math.max(1,Math.min(window.visualViewport?visualViewport.scale:1,4))}
 async function render(n){
-  if(rendered.has(n))return; rendered.set(n,true);
-  const page=await pdf.getPage(n), el=pageEls[n-1];
-  const base=page.getViewport({scale:1});
-  const cssW=el.clientWidth||base.width, dpr=Math.min(window.devicePixelRatio||1,2.5);
-  const vp=page.getViewport({scale:cssW/base.width*dpr});
+  const el=pageEls[n-1];if(!el)return;
+  const z=zoomLevel(), dpr=Math.min(window.devicePixelRatio||1,3);
+  const page=await pdf.getPage(n), base=page.getViewport({scale:1});
+  const cssW=el.clientWidth||base.width;
+  // resolution: screen pixels x pinch zoom, capped so phones don't run out of memory
+  let px=cssW*dpr*z; px=Math.min(px,4096,Math.sqrt(16e6*base.width/base.height));
+  const want=Math.round(px);
+  if(quality.get(n)>=want-2||busy.get(n)===want)return;
+  busy.set(n,want);
+  const vp=page.getViewport({scale:want/base.width});
   const c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
-  el.prepend(c);
-  await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
-  // clickable links
+  try{await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;}catch(e){busy.delete(n);return}
+  if(busy.get(n)!==want)return;
+  busy.delete(n);
+  const old=el.querySelector('canvas');old?old.replaceWith(c):el.prepend(c);quality.set(n,want);
+  if(!linked.has(n)){linked.add(n);await addLinks(page,el,base);}
+}
+function drop(n){const el=pageEls[n-1];const c=el&&el.querySelector('canvas');if(c&&quality.get(n)>1600){quality.delete(n);render(n)}}
+async function addLinks(page,el,base){
   const anns=await page.getAnnotations({intent:'display'});
   const L=el.querySelector('.links');
   for(const a of anns){
@@ -80,7 +94,7 @@ async function render(n){
     link.style.top=((base.height-y2)/base.height*100)+'%';link.style.height=((y2-y1)/base.height*100)+'%';
     if(a.url){
       link.href=a.url;
-      if(/^https?:/.test(a.url)){ // links to our own site stay inside the demo
+      if(/^https?:/.test(a.url)){
         const local=a.url.replace(/^https:\/\/draganville-ship-it\.github\.io\/supplier-demos\/northfield\//,'../');
         link.href=local; if(local===a.url){link.target='_blank';link.rel='noopener';}
       }
@@ -110,8 +124,13 @@ async function init(){
   pgEl.textContent=`1 / ${pdf.numPages}`;
   const m=location.hash.match(/page=(\d+)/);if(m)setTimeout(()=>goTo(+m[1]),300);
 }
+function visible(){const vv=window.visualViewport;const top=vv?vv.pageTop-scrollY:0,h=vv?vv.height:innerHeight;
+  return pageEls.map((el,i)=>[el.getBoundingClientRect(),i+1]).filter(([r])=>r.bottom>top-200&&r.top<top+h+200).map(x=>x[1])}
+let zt;if(window.visualViewport)visualViewport.addEventListener('resize',()=>{clearTimeout(zt);zt=setTimeout(()=>{if(!pdf)return;const v=visible();v.forEach(render);
+  pageEls.forEach((el,i)=>{if(!v.includes(i+1)&&quality.get(i+1)>1600){const c=el.querySelector('canvas');if(c){c.width=1;c.height=1}quality.delete(i+1);}});
+  document.getElementById('hint').style.display=zoomLevel()>1.05?'none':''},250)});
 document.getElementById('toc').addEventListener('click',()=>goTo(2));
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!pdf)return;const w=pageEls[0].clientWidth;if(Math.abs(w-(render.w||w))<40){render.w=w;return}render.w=w;rendered.clear();pageEls.forEach(el=>{el.querySelector('canvas')?.remove();el.querySelector('.links').innerHTML=''});pageEls.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.bottom>-800&&r.top<innerHeight+800)render(i+1)})},250)});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!pdf)return;const w=pageEls[0].clientWidth;if(Math.abs(w-(render.w||w))<40){render.w=w;return}render.w=w;quality.clear();pageEls.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.bottom>-800&&r.top<innerHeight+800)render(i+1)})},250)});
 init();
 </script>
 </body>

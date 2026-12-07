@@ -125,14 +125,14 @@
   /* ---------- search ---------- */
   function haystack(p) {
     const c = cat(p.cat);
-    return [p.sku, p.name, p.mfr, p.series, c.name, p.badges.join(' '), p.options.map(o => o.name + ' ' + p.sku + '-' + o.key).join(' '), p.features.join(' '), p.applications, p.specs.map(g => g[1].map(r => r.join(' ')).join(' ')).join(' ')].join(' ').toLowerCase();
+    return [p.sku, p.name, p.mfr, p.series, c.name, p.badges.join(' '), p.options.map(o => o.name + ' ' + p.sku + '-' + o.key).join(' '), p.features.join(' '), p.applications, p.specs.map(g => g[1].map(r => r.join(' ')).join(' ')).join(' ')].join(' ').toLowerCase() + (window.NF_I18N ? NF_I18N.hay(p) + NF_I18N.hay({ name: c.name }) : '');
   }
   function search(q) {
     const terms = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
     if (!terms.length) return { products: NF.products.slice(), parts: NF.parts.slice() };
     const score = (h, title) => { let s = 0; for (const t of terms) { if (!h.includes(t)) return 0; s += title.includes(t) ? 3 : 1; } return s; };
     const products = NF.products.map(p => [p, score(haystack(p), (p.name + ' ' + p.sku).toLowerCase())]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
-    const parts = NF.parts.map(p => [p, score((p.sku + ' ' + p.name + ' ' + p.pack).toLowerCase(), (p.name + ' ' + p.sku).toLowerCase())]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    const parts = NF.parts.map(p => [p, score((p.sku + ' ' + p.name + ' ' + p.pack).toLowerCase() + (window.NF_I18N ? NF_I18N.hay(p) : ''), (p.name + ' ' + p.sku).toLowerCase())]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
     return { products, parts };
   }
   function initSearch() {

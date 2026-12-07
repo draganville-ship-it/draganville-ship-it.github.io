@@ -37,9 +37,13 @@ tr.g th{background:#e9edf3;color:#14284b;font-size:7.5pt;letter-spacing:.08em;te
 .foot{position:absolute;left:.6in;right:.6in;bottom:.4in;display:flex;justify-content:space-between;font-size:7pt;color:#8a92a0;border-top:.6pt solid #d8dce3;padding-top:5pt}
 .warn{border-left:2.5pt solid #d9580d;background:#fdf4ee;padding:7pt 9pt;font-size:8.3pt;margin-bottom:12pt}
 </style>
+<style>html[data-lang=fr] body{font-size:9pt}html[data-lang=fr] h1{font-size:15.5pt}html[data-lang=fr] table{font-size:8.4pt}html[data-lang=fr] .hero{grid-template-columns:2.2in 1fr;gap:16pt}html[data-lang=fr] th{width:36%}html[data-lang=fr] .drawing{margin-bottom:8pt;padding:4pt}html[data-lang=fr] .drawing svg{width:76%;display:block;margin:0 auto}html[data-lang=fr] .page table[style]{margin-bottom:9pt!important}html[data-lang=fr] .note{margin-top:8pt!important}html[data-lang=fr] th,html[data-lang=fr] td{padding:3.8pt 6pt}</style>
 <style>.hero.one .photos img.big{grid-column:1/-1}.hero.one .photos .cap{grid-column:1/-1}</style>
 </head><body>
 <script src="../northfield/assets/data.js"></script>
+<script src="../assets/i18n/fr-ui.js"></script>
+<script src="../assets/i18n/fr-products.js"></script>
+<script src="../assets/i18n/nf-i18n.js"></script>
 <script>
 (function(){
 const NF=window.NF,C=NF.company,IMG='../assets/img/';
@@ -96,7 +100,7 @@ document.body.insertAdjacentHTML('beforeend',`
  </div>
  <p class="note" style="margin-top:16pt">Specifications are subject to change without notice. Always refer to the user instructions supplied with the product. Demonstration document — Northfield Safety Supply is a fictional company.</p>
  ${foot(2)}
-</section>`);}
+</section>`);if(window.NF_I18N&&NF_I18N.apply)NF_I18N.apply(document.body);}
 let k=2,m=0;render(k,m);
 const over=()=>{const pg=document.querySelector('.page');const f=pg.querySelector('.foot').getBoundingClientRect().top;return pg.querySelector('.cols').getBoundingClientRect().bottom>f-8};
 while(over()&&k>1){k--;render(k,m);}

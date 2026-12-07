@@ -37,6 +37,9 @@ html,body{margin:0;background:#2b3240;font:14px/1.4 "Helvetica Neue",Helvetica,A
 .toast.on{opacity:1}
 @media (max-width:640px){.brand small,.b .t{display:none}.bar{gap:8px;padding:0 10px}#pages{padding:10px 6px 50px;gap:10px}}
 </style>
+<script src="../../assets/i18n/fr-ui.js"></script>
+<script src="../../assets/i18n/fr-products.js"></script>
+<script src="../../assets/i18n/nf-i18n.js"></script>
 </head>
 <body>
 <header class="bar">
@@ -52,7 +55,7 @@ html,body{margin:0;background:#2b3240;font:14px/1.4 "Helvetica Neue",Helvetica,A
 <script type="module">
 import * as pdfjsLib from './viewer/pdf.min.js';
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./viewer/pdf.worker.min.js', import.meta.url).href;
-const FILE='Northfield-Safety-Supply-Catalog-2027.pdf';
+const FILE=(window.NF_I18N&&NF_I18N.fr)?'Northfield-Safety-Supply-Catalog-2027-fr.pdf':'Northfield-Safety-Supply-Catalog-2027.pdf';
 const wrap=document.getElementById('pages'), pgEl=document.getElementById('pg');
 let pdf, pageEls=[];
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)};

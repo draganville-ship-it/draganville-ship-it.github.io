@@ -90,8 +90,25 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .spec2 td{font-size:7.8pt}
 .spec2 tr.g th{background:#e9edf3;color:#14284b;font-size:6.6pt;letter-spacing:.08em;text-transform:uppercase}
 .opts td{padding:3.2pt 5pt}
+/* French runs longer: tighten */
+html[data-lang=fr] body{font-size:8.6pt;line-height:1.4}
+html[data-lang=fr] .nav{gap:2pt}
+html[data-lang=fr] .nav .lg{margin-right:8pt}
+html[data-lang=fr] .nav a.t{font-size:7.6pt;padding:4pt 6pt;white-space:nowrap}
+html[data-lang=fr] .nav a.rq{font-size:7.8pt;padding:5pt 9pt;white-space:nowrap}
+html[data-lang=fr] .btn{white-space:nowrap}
+html[data-lang=fr] .prod .gal .btn{padding:0 5.5pt;font-size:7pt}
+html[data-lang=fr] .prod .gal .btns{flex-wrap:nowrap;gap:4pt}
+html[data-lang=fr] h2{font-size:12.5pt}
+html[data-lang=fr] ul.f{margin-bottom:6pt}html[data-lang=fr] ul.f li{margin-bottom:1pt}
+html[data-lang=fr] .tiers td:first-child{white-space:nowrap}
+html[data-lang=fr] .spec2 th{font-size:7.2pt;width:38%}html[data-lang=fr] .spec2 td{font-size:7.4pt}
+html[data-lang=fr] th,html[data-lang=fr] td{padding-top:3pt;padding-bottom:3pt}
 </style></head><body>
 <script src="../northfield/assets/data.js"></script>
+<script src="../assets/i18n/fr-ui.js"></script>
+<script src="../assets/i18n/fr-products.js"></script>
+<script src="../assets/i18n/nf-i18n.js"></script>
 <script>
 (function(){
 const NF=window.NF,C=NF.company,IMG='../assets/img/pdf/';

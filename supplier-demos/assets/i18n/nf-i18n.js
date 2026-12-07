@@ -86,7 +86,7 @@
     [/^(NSS-[\w-]+)-\[(colour|lens|size|visor)\]$/, function (m) { return m[1] + '-[' + ({ colour: 'couleur', lens: 'lentille', size: 'taille', visor: 'visière' })[m[2]] + ']'; }],
     [/^Mfr\. part # (\S+)$/, function (m) { return 'Nº de pièce du fabricant' + NB + ': ' + m[1]; }],
     [/^(.+), white, orange, red and blue$/, function (m) { var r = T(m[1]); return r && r + ', blanc, orange, rouge et bleu'; }],
-    [/^(NSS-[\w-]+) (?!—)([^—]+)$/, function (m) { var r = T(m[2]); return r && r + ' ' + m[1]; }],
+    [/^(NSS-[\w-]+) (?![—·])([^—·]+)$/, function (m) { var r = T(m[2]); return r && r + ' ' + m[1]; }],
     [/^(\d+) products from the online catalog$/, function (m) { return m[1] + ' produits du catalogue en ligne'; }],
     [/^Please send the certificate of conformity for (NSS-\S+) — (.+)\.$/, function (m) { var r = T(m[2]); return r && 'Veuillez m’envoyer le certificat de conformité pour ' + m[1] + ' — ' + r + '.'; }],
     [/^Rev\. (\w)$/, function (m) { return 'Rév. ' + m[1]; }],

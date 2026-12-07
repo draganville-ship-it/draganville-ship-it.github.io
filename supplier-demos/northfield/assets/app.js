@@ -36,7 +36,7 @@
     remove(id) { save(load().filter(l => l.id !== id)); },
     clear() { save([]); },
     describe(l) {
-      if (l.type === 'part') { const pt = part(l.sku); return { title: pt.name, code: pt.sku, unit: pt.pack.toLowerCase(), qtyWord: 'unit', img: null, price: pt.price, ext: pt.price * l.qty, href: null }; }
+      if (l.type === 'part') { const pt = part(l.sku); return { title: pt.name, code: pt.sku, unit: pt.pack.toLowerCase(), qtyWord: /^pack/i.test(pt.pack) ? 'pack' : 'unit', img: null, price: pt.price, ext: pt.price * l.qty, href: null }; }
       const p = product(l.sku); const o = p.options.find(x => x.key === l.opt) || p.options[0];
       const up = unitPrice(p, l.qty);
       return { title: p.short + (p.options.length > 1 ? ', ' + o.name : ''), code: p.sku + '-' + o.key, unit: `${p.unit} of ${p.unitQty} ${p.unitWord}`, qtyWord: p.unit, img: p.images[0].f, price: up, ext: up === null ? null : up * l.qty, href: 'product.html?p=' + p.sku, opt: o, p };

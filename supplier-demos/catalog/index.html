@@ -318,11 +318,11 @@ const S={q:'',cat:'all',std:new Set(),tag:new Set(),col:new Set(),price:new Set(
  S.open=u.get('p')&&P(u.get('p'))?u.get('p'):null;
  S.showCmp=u.get('cv')==='1'&&S.cmp.length>1;
 })();
-function writeURL(){
+function writeURL(push){
  const u=new URLSearchParams();
  if(S.q)u.set('q',S.q); if(S.cat!=='all')u.set('c',S.cat); if(S.view!=='grid')u.set('view',S.view);
  if(S.cmp.length)u.set('compare',S.cmp.join(',')); if(S.open)u.set('p',S.open); if(S.showCmp)u.set('cv','1');
- const s=u.toString(); try{history.replaceState(null,'',location.pathname+(s?'?'+s:''));}catch(e){}
+ const s=u.toString(); try{history[push?'pushState':'replaceState'](push?{panel:1}:history.state,'',location.pathname+(s?'?'+s:''));}catch(e){}
 }
 
 /* ---------- search & filter ---------- */
@@ -331,13 +331,13 @@ function textMatch(it,ts){return ts.every(t=>it.hay.includes(t)||(t.endsWith('s'
 function score(it,ts){let s=0;const nm=(it.type==='prod'?it.p.short:it.p.name).toLowerCase();ts.forEach(t=>{if(it.id.toLowerCase().includes(t))s+=6;if(nm.includes(t))s+=4;s+=1});return s+(it.type==='prod'?2:0)}
 function passes(it,skip){
  if(it.type==='part'){ if(S.price.size&&skip!=='price'&&!PRICE_B.filter(b=>S.price.has(b[0])).some(b=>b[2](it.p.price)))return false;
-   if(S.std.size||S.tag.size||S.col.size||S.stockOnly) return false; return true;}
+   if(S.std.size||S.tag.size||S.col.size) return false; return true;}
  const p=it.p;
  if(skip!=='std'&&S.std.size&&!S.std.has(p.standard))return false;
  if(skip!=='tag'&&S.tag.size&&![...S.tag].every(t=>(TAGS[p.sku]||[]).includes(t)))return false;
  if(skip!=='col'&&S.col.size&&!p.options.some(o=>S.col.has(o.name)))return false;
  if(skip!=='price'&&S.price.size&&!PRICE_B.filter(b=>S.price.has(b[0])).some(b=>b[2](priceBucketVal(it))))return false;
- if(skip!=='stock'&&S.stockOnly){const dc=S.dc===''?'':+S.dc;if(!p.options.some(o=>dc===''?o.stock.some(x=>x>0):o.stock[dc]>0))return false;}
+ if(skip!=='stock'&&(S.stockOnly||S.dc!=='')){const dc=S.dc===''?'':+S.dc;if(!p.options.some(o=>dc===''?o.stock.some(x=>x>0):o.stock[dc]>0))return false;}
  return true;
 }
 function base(){const ts=terms(S.q);return items.filter(it=>(S.cat==='all'||it.cat===S.cat)&&textMatch(it,ts))}
@@ -404,7 +404,7 @@ function card(it){
  <div class="bd"><span class="sku">${hl(p.sku)}</span><button class="nm" data-open="${p.sku}">${hl(p.short)}</button>${matchNote(it)}
  <div class="tags">${(TAGS[p.sku]||[]).slice(0,3).map(t=>`<span class="tag">${hl(t)}</span>`).join('')}</div>${dots}
  <span class="stk ${cls}">${txt}</span>
- <div class="pr">${entryLabel(p)} · ${p.unit} of ${p.unitQty}</div></div>
+ <div class="pr">${entryLabel(p)} · ${p.unit===p.priceUnit?p.unitQty+' '+p.unitWord:p.unit+' of '+p.unitQty}</div></div>
  <div class="ft"><label class="cmpchk"><input type="checkbox" data-cmp="${p.sku}" ${inCmp?'checked':''}> Compare</label><button class="lnk" data-open="${p.sku}">Details →</button></div></article>`;
 }
 function variantRows(list){
@@ -457,7 +457,7 @@ function quoteMail(list){
  return mailto(list.length===1?`Quote request: ${list[0].sku} ${list[0].short}`:`Quote request: ${list.length} products from the online catalog`,`Hello Northfield team,\n\nPlease quote the following:\n\n${lines}\n\nDeliver to (postal code): \nNeeded by: \nPO / project reference: \n\nCompany: \nName: \nPhone: \n\nThanks`);
 }
 function openPanel(sku,optKey){
- const p=P(sku);if(!p)return;S.open=sku;
+ const p=P(sku);if(!p)return;const wasOpen=!!S.open&&$('#panel').classList.contains('on');S.open=sku;
  const c=NF.categories.find(x=>x.id===p.cat);
  let opt=p.options.find(o=>o.key===optKey)||p.options.find(o=>o.key===p.shownIn)||p.options[0];
  const tiers=p.tiers.map(t=>{const r=t.max?`${t.min}–${t.max}`:`${t.min}+`;
@@ -474,7 +474,7 @@ function openPanel(sku,optKey){
   <div class="qn">Item # <b style="color:var(--ink)" id="pItem">${p.sku}-${opt.key}</b> · Mfr. part # ${p.mfr} · ${p.unit[0].toUpperCase()+p.unit.slice(1)} of ${p.unitQty} ${p.unitWord}</div>
   <div class="badges">${p.badges.map(b=>`<span>${esc(b)}</span>`).join('')}</div>
   <p style="margin:0 0 4px">${esc(p.lede)}</p>
-  <h4>${esc(p.optLabel)} · <span style="text-transform:none;letter-spacing:0;color:var(--ink)" id="pOpt">${esc(opt.name)}</span></h4>
+  <h4>${esc(p.optLabel)} · <span style="text-transform:none;letter-spacing:0;color:var(--ink)" id="pOpt">${esc(opt.name)}</span></h4><p id="pShown" style="font-size:12px;color:var(--muted);margin:-4px 0 8px" hidden></p>
   <div style="display:flex;gap:8px;flex-wrap:wrap">${p.options.map(o=>`<button data-opt="${o.key}" class="btn btn-g btn-s" style="${o.key===opt.key?'border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)':''}">${o.hex?`<span class="dot" style="background:${o.hex}"></span>`:''}${esc(o.name)}</button>`).join('')}</div>
   <table class="ttbl" style="margin-top:10px" id="pStock"></table>
   <h4>Price breaks</h4>
@@ -487,7 +487,7 @@ function openPanel(sku,optKey){
   ${sibs.length?`<h4>Compare with similar</h4><div style="display:flex;flex-direction:column;gap:8px">${sibs.map(s=>`<div style="display:flex;align-items:center;gap:10px"><span style="width:48px;height:48px;background:var(--tile);border-radius:2px;overflow:hidden;flex:none"><img src="${IMG+s.images[0].f}" alt="" style="width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply"></span><button class="lnk" data-open="${s.sku}" style="text-align:left;flex:1">${esc(s.short)}</button><button class="btn btn-g btn-s" data-pair="${s.sku}">Compare side by side</button></div>`).join('')}</div>`:''}
  </div>
  <div class="pf"><label class="cmpchk" style="margin-right:auto"><input type="checkbox" data-cmp="${p.sku}" ${S.cmp.includes(p.sku)?'checked':''}> Add to compare</label><a class="btn btn-o" href="${quoteMail([p])}">Request a quote</a></div>`;
- function setOpt(o){opt=o;$('#pItem').textContent=p.sku+'-'+o.key;$('#pOpt').textContent=o.name;
+ function setOpt(o){opt=o;$('#pItem').textContent=p.sku+'-'+o.key;$('#pOpt').textContent=o.name;{const sn=p.shownIn&&(p.options.find(x=>x.key===p.shownIn)||{}).name,el=$('#pShown');if(el){const show=!!sn&&o.key!==p.shownIn;el.hidden=!show;el.textContent=show?`Photos show ${sn.toLowerCase()}. Everything except the ${p.optLabel.toLowerCase()} is identical.`:''}}
   $$('[data-opt]',pn).forEach(b=>{const on=b.dataset.opt===o.key;b.style.borderColor=on?'var(--navy)':'';b.style.boxShadow=on?'inset 0 0 0 1px var(--navy)':''});
   $('#pStock').innerHTML=`<thead><tr><th>Stock by distribution centre</th><th class="num">${plural(p.unit,2)[0].toUpperCase()+plural(p.unit,2).slice(1)}</th></tr></thead><tbody>${DCS.map((d,i)=>{const n=o.stock[i];return `<tr><td>${d}, ${['ON','QC','AB'][i]}</td><td class="num">${n>0?`<span class="stk ${n<100?'low':'in'}" style="justify-content:flex-end">${n.toLocaleString('en-CA')}</span>`:`<span class="stk out" style="justify-content:flex-end">${o.eta?'Back-ordered · ETA '+o.eta:'Out of stock'}</span>`}</td></tr>`}).join('')}</tbody>`;
  }
@@ -495,9 +495,14 @@ function openPanel(sku,optKey){
  $$('[data-opt]',pn).forEach(b=>b.addEventListener('click',()=>setOpt(p.options.find(o=>o.key===b.dataset.opt))));
  $$('[data-g]',pn).forEach(b=>b.addEventListener('click',()=>{$('#gImg').src=IMG+p.images[+b.dataset.g].f;$$('[data-g]',pn).forEach(x=>x.classList.toggle('on',x===b))}));
  pn.classList.add('on');pn.setAttribute('aria-hidden','false');$('#scrim').classList.add('on');
- pn.querySelector('.pb').scrollTop=0; writeURL(); setTimeout(()=>$('[data-close]',pn).focus(),50);
+ pn.querySelector('.pb').scrollTop=0; writeURL(!wasOpen&&!openPanel.fromHistory); setTimeout(()=>$('[data-close]',pn).focus(),50);
 }
-function closePanel(){S.open=null;$('#panel').classList.remove('on');$('#panel').setAttribute('aria-hidden','true');if(!$('#facets').classList.contains('on'))$('#scrim').classList.remove('on');writeURL();}
+addEventListener('popstate',()=>{const sku=new URLSearchParams(location.search).get('p');
+ if(sku&&P(sku)){if(sku!==S.open||!$('#panel').classList.contains('on')){openPanel.fromHistory=true;openPanel(sku);openPanel.fromHistory=false;}return;}
+ if(S.open)hidePanel();
+ writeURL();});
+function hidePanel(){S.open=null;$('#panel').classList.remove('on');$('#panel').setAttribute('aria-hidden','true');if(!$('#facets').classList.contains('on'))$('#scrim').classList.remove('on');}
+function closePanel(){if(history.state&&history.state.panel){hidePanel();history.back();return;}S.open=null;$('#panel').classList.remove('on');$('#panel').setAttribute('aria-hidden','true');if(!$('#facets').classList.contains('on'))$('#scrim').classList.remove('on');writeURL();}
 
 /* ---------- compare view ---------- */
 function openCompare(){

@@ -6,7 +6,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font:14px/1.5 var(--font);color:var(--body);background:#fff;min-height:100vh;display:flex;flex-direction:column}
-main{flex:1}
+main{flex:1;min-width:0;width:100%}
 a{color:var(--navy-2)}
 a:hover{color:var(--orange-dk)}
 button{font:inherit;cursor:pointer}
@@ -213,4 +213,11 @@ footer a:hover{color:#fff;text-decoration:underline}
   .card .bd{padding:10px 10px 12px}
   .card .act{padding:0 10px 12px}
   .ft-top{grid-template-columns:1fr}
+  .acc thead{display:none}
+  .acc .hide-sm{display:none}
+  .acc tr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line-2)}
+  .acc td{padding:0;border:0}
+  .acc td.sku,.acc td:nth-child(2){grid-column:1/-1}
+  .acc td.num{text-align:left}
+  .acc td.num:last-child{text-align:right}
 }
